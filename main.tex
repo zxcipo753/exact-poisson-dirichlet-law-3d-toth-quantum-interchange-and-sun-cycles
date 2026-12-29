@@ -662,7 +662,7 @@ Take expectations, use (1) at fixed $j$, then let $j\to\infty$. This gives $2m\l
 
 We now prove Theorem~\ref{th:many}. Fix $N\ge3$ and let $\Lambda=\Lambda_L$. A local direction in this model is a traceless matrix. To compare directions on overlapping cubes, we use a single collection of classical measurement records. Their products at distinct sites reproduce the quantum moments exactly. We first show that a change of their law has a controlled free-energy cost. We then use this comparison twice, to start the induction with long averages and to bound changes of direction at subsequent scales.
 
-Use $E_e=I-P_e$ and $G=-\sum_e E_e$, so that the scalar shift leaves the Gibbs state $\gamma=e^{\beta G}/\operatorname{Tr}e^{\beta G}$ unchanged. Use the real Euclidean space $\mathcal H$ of traceless Hermitian $N\times N$ matrices with inner product $\operatorname{Tr}(AB)$, of dimension $d=N^2-1$. Put $r_0=\sqrt{1-1/N}$ and $M_0=(N+1)r_0$. At each site independently choose a Haar orthonormal basis and perform the projective measurement in these bases. For the recorded unit vector $u$ set
+Use $K_e=I-P_e$ and $G=-\sum_e K_e$, so that the scalar shift leaves the Gibbs state $\gamma=e^{\beta G}/\operatorname{Tr}e^{\beta G}$ unchanged. Use the real Euclidean space $\mathcal H$ of traceless Hermitian $N\times N$ matrices with inner product $\operatorname{Tr}(AB)$, of dimension $d=N^2-1$. Put $r_0=\sqrt{1-1/N}$ and $M_0=(N+1)r_0$. At each site independently choose a Haar orthonormal basis and perform the projective measurement in these bases. For the recorded unit vector $u$ set
 \[
 R=(N+1)uu^*-I,\qquad m=R-I/N,\qquad |m|=M_0.
 \]
@@ -681,9 +681,9 @@ u_t(z)=t^{-3}\sum_{x\in C_t(z)}m_x.
 \end{equation}
 An $s$-cell with anchor $z_0$ is the cube $C_s(z_0)$. Disjointness refers to these cubes. The parameters of a cell $(s,z_0)$ are $t=s,s/2$ and $|z-z_0|_\infty\le6s$. Widths in the induction are dyadic, $[b]_2$ denotes the largest dyadic power at most $b$, and logarithms are natural. Local arguments use the ordinary lattice lift, with the torus larger by a fixed sufficiently large factor than the largest window. All constants can depend on $N,\epsilon$. Set $\delta=\epsilon/10$. We may decrease $\epsilon$ to at most $1/10$ throughout.
 
-For any two distinct sites also set $E_{xy}=I-P_{xy}$. We will use the following elementary comparison on arbitrary paths in a graph of allowed transpositions. For any path of length $j$ from $x$ to $y$,
+For any two distinct sites also set $K_{xy}=I-P_{xy}$. We will use the following elementary comparison on arbitrary paths in a graph of allowed transpositions. For any path of length $j$ from $x$ to $y$,
 \begin{equation}\label{su5}
-I-P_{xy}\le 4j\sum_{e\text{ on path}} E_e .
+I-P_{xy}\le 4j\sum_{e\text{ on path}} K_e .
 \end{equation}
 Use a simple path after erasing loops. For a simple path of length $j$ the endpoint swap is the word walking out and back, of length $2j-1$ using each edge at most twice. Telescope $I-U_1\cdots U_k=\sum_i U_1\cdots U_{i-1}(I-U_i)$ and square norms on any vector using $(I-P)^2=2(I-P)$.
 
@@ -724,7 +724,7 @@ which follows from positivity of relative entropy with respect to the Gibbs stat
 
 The elementary bound obtained by replacing a whole ball by a polarized product costs its surface area. To improve this bound we use a shell of small energy, reproduce the measured direction there and turn it gradually into a common interior direction. The estimates must be local because we will weaken only a sparse set of bonds.
 
-Allow arbitrary coefficients $1/2\le J_e\le1$ in $G_J=-\sum J_e E_e$. Write $D_{xy}=\langle I-P_{xy}\rangle_J$ for distinct sites in its Gibbs state and set $D_{xx}=0$.
+Allow arbitrary coefficients $1/2\le J_e\le1$ in $G_J=-\sum J_e K_e$. Write $D_{xy}=\langle I-P_{xy}\rangle_J$ for distinct sites in its Gibbs state and set $D_{xx}=0$.
 
 Let $e(r)$ sum the $D_e$ on internal edges of a ball of radius $r$ about a fixed center. Suppose $e(2r)\le C r^{1+a}$ with $0<a\le1$. By summing layers choose a cube surface $S=\{x:|x|_\infty=b\}$, $r\le b\le 3r/2$, on which the internal surface edges and all edges going from $S$ to the exterior have total deficit $H\le C r^a$. Translate the center to zero. Use the measurement of Section~9 on $S$ alone. Write $\sigma_y$ for the conditional one-site density on each exterior site $y$ touching the surface.
 
@@ -778,7 +778,7 @@ on taking $t=\lfloor r^{(2-a)/4}\rfloor$. We used only the unchanged exterior ma
 
 For each fixed $c>0$, $\beta\ge c r^2$, the initial bound $e(r)\le C_c r^2$ follows from the same comparison with a single common product throughout, paying for the boundary. Iterate the last improvement six times, each time replacing $a$ by $a/2+.005$. The induction at doubled radius uses $c/4$ in place of $c$. The final exponent increment is below $.03$. A fixed sufficiently large multiple of $r$ in torus side thus suffices for $e(r)\le C_c r^{1.03}$, uniformly in all the coefficients. Integrating along the segment reducing the couplings on any subset $F$ of edges internal to $k_0$ such balls from one to $1/2$ gives
 \begin{equation}\label{su11}
-0\le p_\beta(G+\tfrac12\sum_{e\in F}E_e)-p_\beta(G)
+0\le p_\beta(G+\tfrac12\sum_{e\in F}K_e)-p_\beta(G)
      \le C_c k_0 r^{1.03}.
 \end{equation}
 The derivative is the sum of the corresponding Gibbs deficits times $1/2$. The balls may overlap.
@@ -807,9 +807,9 @@ Y=\tfrac12(d_\delta^2+r_0^2)-|a_i|^2
 \]
 If the length requirement fails then $|a_i|<d_\delta$ for some $i$, giving a fixed positive gain. Otherwise $|a_i|\ge m_{\rm seed}$ and its direction is that of the parameter average. Normalization is then Lipschitz, so either kind of failure gives some $Y\ge a_l=c_{N,\delta}(\log l)^{-80}$ for large $l$. There are at most $Cl^6$ tests. The total absolute coefficient mass of their quadratic monomials is bounded, and changing one record changes a test by at most $Cl^{-3}$.
 
-Since $\widehat{m_x\cdot m_y}=r_0^2 I-E_{xy}$ for distinct sites, the constant in the length test after subtracting $r_0^2$ is negative. In the difference test the constant drops out, and the remaining expression is bounded above by twice the between-cube average of $E_{xy}$, dropping the two negative within-cube terms. In either test the diagonal errors cost $O(l^{-3})$. By \eqref{su5}, even allowing complete overlap of paths,
+Since $\widehat{m_x\cdot m_y}=r_0^2 I-K_{xy}$ for distinct sites, the constant in the length test after subtracting $r_0^2$ is negative. In the difference test the constant drops out, and the remaining expression is bounded above by twice the between-cube average of $K_{xy}$, dropping the two negative within-cube terms. In either test the diagonal errors cost $O(l^{-3})$. By \eqref{su5}, even allowing complete overlap of paths,
 \begin{equation}\label{su13}
-\widehat Y\le C l^{-3}I+C l\sum_{e\text{ in window}} E_e.
+\widehat Y\le C l^{-3}I+C l\sum_{e\text{ in window}} K_e.
 \end{equation}
 
 Choose one test per retained cell and tilt by $K=t\sum Y$, $t=l^{.97}$. If the probability of $\sum Y\ge n a_l$ exceeds $e^{-tna_l/2}$ then $\log Z>tna_l/2$ and $\mathbb E_K\sum Y>na_l/2$. Apply \eqref{su6}--\eqref{su8}, using $B\le Cnl^3$, $v=Ct/l^3$, and \eqref{su7} termwise. With \eqref{su11} for the union of window edges and \eqref{su13} we get
@@ -1415,7 +1415,7 @@ For fixed $N$ the pair deficit tends to zero in the iterated limit
  \left|\mathbb E\|X_L\|_2^2-\rho(\beta)^2/(N+1)\right|=0
 \]
 by Theorem~\ref{th:many}. One cannot send $\epsilon$ to zero at fixed $\beta$ in that theorem.
-For example, when $\rho>1-\epsilon$, take $0<b\le\rho-(1-\epsilon)$ and let $M$ be equally likely to equal $\rho$ or $\rho-b$. Use independent $\PD(N)$ ranks and a uniform complex line independent of both variables. Give each local box this same line and scalar $S=M$. The direction, spectrum, color support and coupling~\eqref{su48} are consistent with these choices. The pair deficit is $(\rho b-b^2/2)/(N+1)>0$. This example concerns only implications between the limiting constraints. It does not construct a Gibbs state.
+For example, when $\rho>m_\infty/r_0$, take $0<b\le\rho-m_\infty/r_0$ and let $M$ be equally likely to equal $\rho$ or $\rho-b$ (treating both radii as hypothetical values obeying~\eqref{su48}). Use independent $\PD(N)$ ranks and a uniform complex line independent of both variables. Give each local box this same line and scalar $S=M$. The direction, spectrum, color support and coupling~\eqref{su48} are consistent with these choices. The pair deficit is $(\rho b-b^2/2)/(N+1)>0$. This example concerns only implications between the limiting constraints. It does not construct a Gibbs state.
 
 \section{The drift under uniform split--merge}
 
