@@ -8,7 +8,7 @@ for thread_var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 from collections import defaultdict
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import factorial, prod
+from math import comb, factorial, prod
 import numpy as np
 
 if not __debug__:
@@ -364,12 +364,336 @@ def check_obstruction():
     print("PASS  weight-five failure on five wires and two-stage amplification")
 
 
+def require(value, message):
+    if not value:
+        raise AssertionError(message)
+
+
+def near(x, y, eps=1e-10):
+    if not np.allclose(x, y, rtol=eps, atol=eps):
+        raise AssertionError((x, y))
+
+
+def budget():
+    a, k, lam, alpha, cut = map(F, (".96", ".94", "1.12", "1.20", ".40"))
+    tilt, penalty, h = map(F, (".96", "1.02", "1.01"))
+    margins = {
+        "seed pressure": lam - F("1.03") - F(".04") * (1 + lam),
+        "seed oscillation": 2 - 2 * F(".97"),
+        "seed rate": F(".97") - k,
+        "seed minimum width": a - F(".9"),
+        "joint growth": alpha - lam,
+        "probability": lam - k,
+        "poor sites": a*k - F(".72"),
+        "large list": (a+F(".68"))*k - 1,
+        "exceptional arrays": F(".5") - max(1-a*k, 3*(1/k-a)),
+        "weight extension": F(".58") - F(".5"),
+        "exception penalty": F("1.9") - lam,
+        "small deletions": 2 - alpha - cut*(3-alpha),
+        "encoding": k - (1-cut)*alpha,
+        "tilted counts": alpha - cut*(alpha-k) - tilt,
+        "coarse perimeter": F("3.8")+F(".5")*(2-alpha)-4,
+        "fine perimeter": 8*(2-alpha)-4,
+        "vertical chains": 4-F("3.8"),
+        "coarse chains": 4-F("1.5"),
+        "tilt": tilt-k,
+        "spurious failures": 2-tilt-penalty,
+        "entropy to currents": 2-h-max(tilt, 3-2*penalty),
+        "quadratic pressure": h-1,
+        "symbol replacement": penalty-1,
+    }
+    for name, val in margins.items():
+        require(val > 0, (name, val))
+    print(f"{len(margins)} strict rational margins, minimum {min(margins.values())}")
+
+
+def angular():
+    rng = np.random.default_rng(339)
+    a = np.array([0.,0.,1.])
+    phi = 2*np.pi*np.arange(256)/256
+    es = np.array([np.cos(phi),np.sin(phi),np.zeros_like(phi)]).T
+    ts = np.cross(a, es)
+    v = a + 1j*es
+    for _ in range(24):
+        x, y = rng.uniform(-.08,.08,(2,3)) + [.0,.0,.6]
+        dx = (ts@x)/(v@x)
+        dy = (ts@y)/(v@y)
+        near(dy-dx, 1j*(v@np.cross(x,y))/((v@x)*(v@y)))
+        near(np.mean(dx[:,None]*ts,axis=0), (x-a*(a@x))/(np.linalg.norm(x)+a@x))
+        # Test the common real direction trick on a polynomial multiplier.
+        e = es[rng.integers(len(es))]
+        u = a+1j*e
+        z = np.exp(1j*phi)
+        c = .04
+        xi = a*np.cos(phi[:,None]/2) + e*np.sin(phi[:,None]/2)
+        r = np.exp(1j*phi/2)
+        X = 2*r*(xi@x)-c*z
+        Y = 2*r*(xi@y)-c*z
+        near(np.mean((2*r*X**2*Y**3)[:,None]*xi,axis=0),u*(u@x)**2*(u@y)**3)
+    print("24 angular, stereographic and real-direction quadrature checks")
+
+
+def singular_weights():
+    # The two-vertex slab polynomial p(w)=1-(1-w/2)^3 and p(w)/w.
+    # Both distinct divisions are performed algebraically at w=0.
+    def divp(w):
+        return F(3,2)-F(3,4)*w+F(1,8)*w*w
+    for w in map(F, [0,1,2,-1]):
+        for z in map(F, [0,1,2,-1]):
+            a,b = w*divp(w), z*divp(z)
+            X = a*b
+            # The other two slabs have X=1, so the normalization is exactly 1.
+            weights = [X/3,(3-X)/6,(3-X)/6]
+            require(sum(weights)==1,"normalization")
+            require(w*z*divp(w)*divp(z)/3 == weights[0],"singularity removal")
+            for s,t in product(range(-1,2),repeat=2):
+                require(divp(w)*divp(z)*(t*w-s*z)/3 ==
+                        t*a*divp(z)/3 - s*b*divp(w)/3,"canceled step")
+    print("144 exact canceled slab-step identities, including zero chart denominators")
+
+
+def shell_and_words():
+    a = F(1)
+    for step in range(6):
+        scale = (2-a)/4
+        # Surface matching, angular changes, and interpolation in depth
+        exponents = (2-2*scale, a+2*scale, 2+2*scale-4*scale, 2-2*scale)
+        assert set(exponents) == {1+a/2} and 0 < 2*scale < 1
+        a = a/2 + F(1,200)
+    assert a < F(3,100)
+    for d in range(1,33):
+        for k in range(d+1):
+            assert sum((-1)**(j-1)*comb(d+1,j)*j**k for j in range(1,d+2)) == int(k == 0)
+    for N in (3,4):
+        for k in range(1,7):
+            for state in product(range(N),repeat=k+1):
+                v=list(state)
+                for x in [*range(k),*range(k-2,-1,-1)]:
+                    v[x],v[x+1]=v[x+1],v[x]
+                assert v == [state[-1], *state[1:-1],state[0]]
+    print('PASS  six surface exponents, paths through six edges and extrapolation through degree 32')
+
+
+def weighted_trace():
+    # Direct trace of the two H-dependent spin-flip insertions of Section 18.
+    n,a=4,F(6,7)
+    for N in (3,4,5):
+        h=[1,1,-2]+[0]*(N-3)
+        for pi in permutations(range(n)):
+            cs=cycles(pi)
+            for box in ({0},{0,2},{1,2,3}):
+                g=[F(int(x in box),len(box)) for x in range(n)]
+                def coeff(col):
+                    d=sum(h[x] for x in col)
+                    e=sum(w*h[x] for w,x in zip(g,col))
+                    return [(d*w-e)/n for w in g]
+                exact=0
+                for col in product(range(N),repeat=n):
+                    # T* converts 0 to 1. T converts 1 to 0.
+                    for j in range(n):
+                        if col[j] != 0:
+                            continue
+                        mid=list(col)
+                        mid[j]=1
+                        for i in range(n):
+                            if mid[i] != 1:
+                                continue
+                            end=mid.copy()
+                            end[i]=0
+                            if all(end[x]==col[pi[x]] for x in range(n)):
+                                f=coeff(col)
+                                exact+=a**end.count(1)*f[i]*f[j]
+                via_cycles=0
+                for c in cs:
+                    rest=[d for d in cs if d!=c]
+                    for labels in product(range(N),repeat=len(rest)):
+                        col=[0]*n
+                        for d,j in zip(rest,labels):
+                            for x in d:
+                                col[x]=j
+                        f=coeff(col)
+                        l=len(c)
+                        via_cycles+=a**col.count(1)*sum(
+                            a**t*f[c[s]]*f[c[(s+t)%l]] for t in range(l) for s in range(l))
+                assert exact==via_cycles
+    print('PASS  216 exact H-dependent cycle traces, including coincidences and the outside field')
+
+
+def wedge():
+    x=[F(5,9),F(1,6),F(1,9),F(1,9)]
+    y=[F(1,8),F(3,8),F(1,4),F(1,4)]
+    j=sum((x[i]*y[k]-x[k]*y[i])**2 for i,k in combinations(range(4),2))
+    for N in range(2,6):
+        total=0
+        for lab in product(range(N),repeat=4):
+            X,Y=[ [sum(w for w,l in zip(seq,lab) if l==k)-sum(seq)/N for k in range(N)]
+                   for seq in (x,y)]
+            total+=sum((X[i]*Y[k]-X[k]*Y[i])**2 for i,k in combinations(range(N),2))
+        assert total/N**4 == F((N-1)*(N-2),N**2)*j
+        assert (total>0)==(N>=3)
+    print('PASS  exterior product coefficient, including its vanishing for two colors')
+
+
+def compression():
+    rng=np.random.default_rng(1209)
+    for N in (3,4,5,6):
+        eye=np.eye(N,dtype=complex)
+        basis=[]
+        for i,j in combinations(range(N),2):
+            p=np.outer(eye[i],eye[j])
+            basis.extend([p+p.T,1j*(p-p.T)])
+        basis.extend(np.diag(eye[i]-eye[-1]) for i in range(N-1))
+        frames=[eye[:,[i,j]] for i,j in combinations(range(N),2)]
+        root=np.exp(2j*np.pi/3)
+        fourier=root**np.outer(np.arange(3),np.arange(3))/np.sqrt(3)
+        frames.extend(eye[:,tr]@fourier[:,:2] for tr in combinations(range(N),3))
+        for k in range(2*N+8):
+            vals=rng.normal(size=N) if k>=N-1 else np.array([1]*(k+1)+[0]*(N-k-1))
+            diag=np.diag(vals-vals.mean())
+            # Include rotations of degenerate eigenspaces via additional random frames.
+            extras=[np.linalg.qr(rng.normal(size=(N,2))+1j*rng.normal(size=(N,2)))[0]
+                    for _ in range(N*N)]
+            rows=[]
+            for U in frames+extras:
+                A=U.conj().T@diag@U
+                B=U.conj().T@np.array(basis)@U
+                c=(A@B-B@A).reshape(len(basis),4).T
+                rows.extend([c.real,c.imag])
+            assert np.linalg.matrix_rank(np.vstack(rows),tol=1.e-8)==N*N-2
+        for e in product(range(4),repeat=3):
+            A=fourier.conj().T@np.diag(e)@fourier
+            v=abs((A[1,0]*A[2,1]*A[0,2]).imag)
+            near(v,np.sqrt(3)*abs((e[0]-e[1])*(e[1]-e[2])*(e[2]-e[0]))/18)
+    print('PASS  compression rank at sampled spectra and three-color imaginary product')
+
+
+def haar_selection():
+    # Exact roots-of-unity phase quadrature up to roundoff at fixed positive moduli.
+    rng=np.random.default_rng(1119)
+    for N in (3,4,5):
+        mod=np.sqrt(rng.dirichlet(np.ones(N)))
+        g=np.exp((2j*np.pi/3)*np.array(list(product(range(3),repeat=N))))*mod
+        projs=g[:,:,None]*g[:,None,:].conj()
+        one=projs.mean(axis=0)
+        near(one,np.diag(mod**2))
+        phase=g[:,0]*g[:,1].conj()
+        X=(projs*phase.real[:,None,None]).mean(axis=0)
+        Y=(projs*phase.imag[:,None,None]).mean(axis=0)
+        Z=np.kron(X,Y)-np.kron(Y,X)
+        near(Z.real,0)
+        near(Z,Z.conj().T)
+        assert set(zip(*np.where(abs(Z)>1e-12)))=={(1,N),(N,1)}
+        # Integrate two identical projector factors over the Dirichlet moduli.
+        idx=np.arange(N*N).reshape(N,N)
+        P=np.eye(N*N)[idx.T.ravel()]
+        J=(np.eye(N*N)+P)/(N*(N+1))
+        for _ in range(5):
+            A=rng.normal(size=(N,N))+1j*rng.normal(size=(N,N))
+            A=A+A.conj().T
+            result=N*(N+1)*np.einsum('ijkl,lj->ik',J.reshape((N,)*4),A)-np.trace(A)*np.eye(N)
+            near(result,A)
+    print('PASS  phase selection and symbol reconstruction at N=3,4,5')
+
+
+def obstruction_zeros():
+    # S3 path: group algebra coefficients for exp(log(2)*(P12+P23)).
+    # Four eigenspaces of the 6-by-6 convolution operator give a rational matrix.
+    n=3
+    group=list(permutations(range(n)))
+    C=np.zeros((6,6),dtype=object)
+    I=np.eye(6,dtype=object)
+    for i,p in enumerate(group):
+        for t in (swap(3,0,1),swap(3,1,2)):
+            C[group.index(compose(t,p)),i]+=1
+    ex=np.zeros_like(C)
+    ident=np.zeros_like(C)
+    for l in (2,1,-1,-2):
+        proj=I.copy()
+        for j in (2,1,-1,-2):
+            if l!=j:
+                proj=(proj@(C-j*I))*F(1,l-j)
+        assert np.array_equal(C@proj,l*proj)
+        ident+=proj
+        ex+=proj*(F(2)**l)
+    assert np.array_equal(ident,I)
+    # In u=1+y+1/y, traces of one, two and three cycles of colors
+    # on a single permutation strand are u, u^2-2u, u^3-3u^2+3.
+    t=[F(0)]*4
+    for p,coef in zip(group,ex[:,0]):
+        k=len(cycles(p))
+        value={3:[0,0,0,1],2:[0,0,-2,1],1:[3,0,-3,1]}[k]
+        t=[a+coef*b/4 for a,b in zip(t,value)]
+    b,_,neg_a,_=t
+    assert t==[F(7,16),0,-F(11,8),1]
+    assert b*(4*(-neg_a)**3-27*b)<0
+    # Single edge and field diag(1,-1,0,...,0)
+    for N in range(4,41):
+        k=N-2
+        for eta in (F(1,8),F(1,2),F(9,10)):
+            assert k*k-(1+eta)*(k*k+eta*(k-2)) == -eta*(k*k+(1+eta)*(k-2)) < 0
+    print('PASS  exact three-site heat trace (N=3) and edge discriminants (N=4,...,40)')
+
+
+def surface_measurement():
+    # The four unbiased qutrit bases are a projective two-design.
+    # Check against a general complex density, measuring only the two shell sites.
+    rng=np.random.default_rng(4815)
+    n=3
+    om=np.exp(2j*np.pi/n)
+    vectors=[*np.eye(n)]
+    for x,y in product(range(n), repeat=2):
+        vectors.append(np.array([om**(x*j*j+y*j) for j in range(n)])/np.sqrt(n))
+    p=np.array([np.outer(v,v.conj()) for v in vectors])
+    r=(n+1)*p-np.eye(n)
+    near(np.mean(p,axis=0),np.eye(n)/n)
+    X=rng.normal(size=(27,27))+1j*rng.normal(size=(27,27))
+    state=X@X.conj().T
+    state/=np.trace(state)
+    w=np.array([.2,.8])
+    d=np.array([.05,-.05])
+    loss=grad=mass=0.
+    for i,j in product(range(12),repeat=2):
+        basis=np.kron(np.kron(vectors[i],vectors[j])[:,None],np.eye(n))
+        rem=basis.conj().T@state@basis/16
+        weight=np.trace(rem).real
+        exterior=rem/weight
+        obs=w[0]*r[i]+w[1]*r[j]
+        loss+=weight*(np.linalg.norm(obs-exterior)**2+1-np.trace(exterior@exterior).real)
+        grad+=weight*np.linalg.norm(d[0]*r[i]+d[1]*r[j])**2
+        mass+=weight
+    near(mass,1.)
+    def expectation_swap(i,j):
+        perm=np.arange(27).reshape((3,3,3)).swapaxes(i,j).ravel()
+        return np.trace(state[:,perm]).real
+    K=np.array([[np.trace(r[0]@r[0]).real,expectation_swap(0,1)],
+                [expectation_swap(0,1),np.trace(r[0]@r[0]).real]])
+    near(loss,w@K@w+1-2*w@np.array([expectation_swap(0,2),expectation_swap(1,2)]))
+    near(grad,d@K@d)
+    # Path comparison for endpoint swaps, with spectral verification for three qutrit bonds.
+    sites=4
+    I=np.eye(n**sites)
+    def cost(i,j):
+        return I-I[np.arange(n**sites).reshape((n,)*sites).swapaxes(i,j).ravel()]
+    diff=4*(sites-1)*sum(cost(i,i+1) for i in range(sites-1))-cost(0,sites-1)
+    assert np.linalg.eigvalsh(diff)[0] >= -1.e-10
+    print('PASS  measured qutrit surface identities and sample path inequality')
+
+
 if __name__ == "__main__":
     check_ewens()
     check_surgery()
     check_color_and_fourier()
     check_exposure()
     check_replica()
+    budget()
+    shell_and_words()
+    surface_measurement()
+    haar_selection()
+    angular()
+    singular_weights()
+    compression()
+    wedge()
+    weighted_trace()
+    obstruction_zeros()
     check_obstruction()
-    print("All finite checks passed. Analytic limit estimates are outside this script.")
-
+    print("All finite checks passed. Analytic estimates and mass saturation are outside these tests.")

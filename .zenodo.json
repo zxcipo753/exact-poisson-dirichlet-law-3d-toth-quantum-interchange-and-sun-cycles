@@ -1,9 +1,9 @@
 {
-  "title": "The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations",
+  "title": "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For the three-dimensional Tóth quantum interchange process with cycle weight 2 on periodic cubes at sufficiently large fixed exchange time β, the ranked cycle lengths divided by the volume converge in law to 2m PD(2), where m is the right zero-field derivative of the spin pressure. We prove the limit by locally permuting marked sites, without assuming uniqueness of a split–merge invariant law. At positive mass the normalized second moment is 1/3, excluding the value 2/3 for PD(1/2). For the SU(N) model at integer weight N ≥ 2, the left pressure slope a₋ for one color gives the sharp bound limsup (as L → ∞) E ∑ᵢ X(L,i)² ≤ (1 − Na₋)²/(N + 1). Attainment as a limit is equivalent to the ranked law (1 − Na₋) PD(N). For every real weight θ > 0, spatial control of all cyclic arcs implies a mixture of scaled PD(θ) laws. The law PD(1/θ) has nonzero quadratic drift under uniform split–merge for θ ≠ 1. A five-wire example and its repetitions obstruct a general next-pin estimate for θ > 4. Strict positivity of the pressure scales is a separate question.",
+  "description": "We consider interchange from the identity on three-dimensional periodic cubes with rate-one nearest-neighbor clocks and weight N per final cycle. For the Tóth model at sufficiently large fixed exchange time β, the ranked volume fractions converge to 2m times a PD(2) partition, with 1 − β^(−9/10) ≤ 2m ≤ 1 − exp(−12β). For each integer N ≥ 3 and each 0 < ε < 1, we prove long-range order at fixed β ≥ β₀(N, ε). The left pressure derivative a₋ for a field counting one color satisfies ρ = 1 − Na₋ ≥ 1 − ε. Every subsequential rank limit is MP with P distributed as PD(N) independently of M and 1 − ε ≤ M ≤ ρ almost surely. The ranks divided by their Euclidean norm converge along the full sequence to P divided by its Euclidean norm. For N ≥ 3, deterministic mass saturation M = ρ at fixed β remains open. We characterize saturation by the one-site spectra of the translation-invariant equilibrium components of periodic limits.",
   "keywords": [
     "Poisson–Dirichlet distribution",
     "random interchange",
@@ -22,5 +22,6 @@
     "Ewens sampling formula",
     "macroscopic cycles",
     "SU(N)"
-  ]
+  ],
+  "license": "cc-by-4.0"
 }
