@@ -5,7 +5,7 @@ Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
 
-Zenodo version DOI for v1.1.0 pending assignment.  
+Zenodo version DOI for v1.1.0 https://doi.org/10.5281/zenodo.25740526 assignment.  
 The [v1.0.0 deposit](https://doi.org/10.5281/zenodo.25738841) appeared under the title *The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations*.
 
 ## Ranked cycles at low temperature
