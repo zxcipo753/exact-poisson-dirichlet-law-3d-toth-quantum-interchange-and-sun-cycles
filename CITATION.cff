@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the article identified in the preferred citation."
+title: "The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations"
+authors:
+- family-names: Peng
+  given-names: Qian
+  email: qianpeng@student.unimelb.edu.au
+  orcid: "https://orcid.org/0009-0009-2486-2485"
+- family-names: Wu
+  given-names: Peiwei
+  orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/zxcipo753/exact-poisson-dirichlet-law-3d-toth-quantum-interchange-and-sun-cycles"
+preferred-citation:
+  type: article
+  title: "The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations"
+  authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  version: "1.0.0"
+  date-released: "2026-12-29"
+  url: "https://github.com/zxcipo753/exact-poisson-dirichlet-law-3d-toth-quantum-interchange-and-sun-cycles"

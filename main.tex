@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The exact Poisson--Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\LARGE The exact Poisson--Dirichlet law $\PD(2)$ for macroscopic cycles in the three-dimensional Tóth quantum interchange process and $\SU(N)$ characterizations}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the three-dimensional Tóth quantum interchange process with cycle weight $2$ on periodic cubes at sufficiently large fixed exchange time $\beta$, the ranked cycle lengths divided by the volume converge in law to $2m\,\PD(2)$, where $m$ is the right zero-field derivative of the spin pressure.
+We prove the limit by locally permuting marked sites, without assuming uniqueness of a split--merge invariant law.
+At positive mass the normalized second moment is $1/3$, excluding the value $2/3$ for $\PD(1/2)$.
+For the $\SU(N)$ model at integer weight $N\ge2$, the left pressure slope $a_-$ for one color gives the sharp bound $\limsup_L\mathbb E\sum_i X_{L,i}^2\le(1-Na_-)^2/(N+1)$. Attainment as a limit is equivalent to the ranked law $(1-Na_-)\,\PD(N)$.
+For every real weight $\theta>0$, spatial control of all cyclic arcs implies a mixture of scaled $\PD(\theta)$ laws. The law $\PD(1/\theta)$ has nonzero quadratic drift under uniform split--merge for $\theta\ne1$.
+A five-wire example and its repetitions obstruct a general next-pin estimate for $\theta>4$.
+Strict positivity of the pressure scales is a separate question.
+\end{abstract}
+
+\section*{Introduction}
+A transposition can split a long cycle into two pieces of very different sizes. To predict their sizes one needs to know where the two transposed sites lie in the cyclic order. The probability that the sites are on the same cycle gives no such information. This distinction matters in the random stirring representation of the quantum ferromagnet introduced by Tóth~\cite{toth}.
+
+Let $\Lambda_L=(\mathbb Z/L\mathbb Z)^3$, $V=L^3$. Starting from the identity, ring independent rate-one Poisson clocks on the undirected nearest-neighbor edges up to time $\beta$. Each ring interchanges the two labels. Let $\pi$ be their chronological product, the earliest map acting on the right. Give this history density $\theta^{c(\pi)}/\mathbb E_{\rm prior}\theta^{c(\pi)}$ with respect to the clock law, counting fixed points in $c(\pi)$. Write $X_L$ for the cycle lengths in decreasing order divided by $V$, padded by zeros.
+
+Our state space is $\{x_1\ge x_2\ge\cdots\ge0:\sum_i x_i\le1\}$ with coordinatewise convergence. It is compact and the topology agrees with that of each $\ell^p$, $1<p<\infty$, since $\sum_{i>j}x_i^p\le(j+1)^{1-p}$. Thus a limit can lose mass in small cycles. Write $\PD(a)$ for the law of the decreasing rearrangement of $B_i\prod_{j<i}(1-B_j)$, with independent $B_i\sim\mathrm{Beta}(1,a)$. We use $b\,\PD(a)$ for multiplication of all parts by $b$. For $P\sim\PD(a)$, conditioning on the first break gives $\mathbb E\sum P_i^2=1/(1+a)$.
+
+\begin{theorem}[Two colors]\label{th:two}
+For $\theta=2$ there exists $\beta_0<\infty$ such that, for every fixed $\beta\ge\beta_0$ and $L\to\infty$ through all integer side lengths,
+\begin{equation}
+ X_L\ \Longrightarrow\ 2m\,\PD(2),\qquad
+ m=\left.\partial_{h+}\right|_{h=0}\lim_{L\to\infty}
+ \frac{1}{V}\log\Tr\exp\!\left(\beta\sum_e P_e+h\sum_x S_x^3\right).
+\end{equation}
+Here $P_e$ swaps two tensor factors and the $S^a$ are half the Pauli matrices.
+\end{theorem}
+If $m=0$ this is the zero partition. A nondegenerate law uses the separate ordering assertion $m>0$. For $m>0$ the probability that two independent samples from the normalized macroscopic mass fall in the same part is $1/3$. Goldschmidt, Ueltschi and Windridge~\cite[Conjectures 8.1--8.2 and Section 8.4]{guw} predicted precisely the cycle-weight parameter. Misaki~\cite{misaki} asks for parameter two in the two-color problem. Theorem~\ref{th:two} addresses the ranked distribution. We leave strict positivity, a critical temperature and infinite-volume orbits outside its scope.
+
+\begin{theorem}[Color symmetry and pressure]\label{th:color}
+On any sequence of growing finite graphs with nonnegative exchange rates and integer weight $N\ge2$, a rank limit $X$ of deterministic total mass $\rho>0$ satisfies
+\begin{equation}
+ \mathbb E\sum_i X_i^2\le \rho^2/(N+1).
+\end{equation}
+For $N\ge3$ even the conditional law of $X/\sum_i X_i$ given positive mass cannot be $\PD(1/N)$ when that event has positive probability.
+
+On periodic cubes, let $Q_1$ count sites of color one in $(\mathbb C^N)^{\otimes V}$, and set
+\[
+ a_-=\left.\partial_{h-}\right|_{h=0}\lim_{L\to\infty}
+ V^{-1}\log\Tr\exp\!\left(\beta\sum_e P_e+hQ_1\right),\qquad \rho_N=1-Na_- .
+\]
+Then $\limsup_L\mathbb E\sum_i X_{L,i}^2\le\rho_N^2/(N+1)$. Convergence of the second moment to this upper bound is equivalent to $X_L\Rightarrow\rho_N\,\PD(N)$.
+\end{theorem}
+For two colors $\rho_2=2m$. For $N\ge3$ both saturation and strict positivity of $\rho_N$ remain to be proved. Equality of a limsup alone gives the conclusion only on saturating subsequences.
+
+\begin{theorem}[Spatial criterion]\label{th:arc}
+Let $\theta>0$. Along any sequence satisfying the spatial arc estimate~(4), each subsequential rank limit has law $MP$ with $0\le M\le1$ and $P\sim\PD(\theta)$ independent of $M$. For integer $\theta=N\ge2$, the whole-cycle estimate~(7) suffices.
+\end{theorem}
+
+\subsection*{From two points to all ranks}
+A single spin projection illustrates the loss of information. Independent fair signs on the deterministic masses $2^{-i}$, $i\ge1$, give a uniform sum on $[-1,1]$ by binary expansion. The squared masses sum to $1/3$, but the cubed masses sum to $1/7$ whereas the first-break recursion for $\PD(2)$ gives $1/6$. The complete-graph spin transforms in Björnberg, Fröhlich and Ueltschi~\cite[Section 3 and Appendix D]{bfu} also motivate distinguishing transforms from ranked convergence.
+
+Sections 1--4 prove Theorems~\ref{th:color} and~\ref{th:arc}. A field of order $V^{-1}$ turns a pair of spin flips into a positive Fourier kernel on each cycle. It detects the order along a cycle while costing only a bounded change in the Gibbs operator. We then cut the cycles at many sites in a single translated box. A change of the early clocks produces an independent Ewens permutation of the pieces after an explicit bias of the old marks. This gives the ranks without any uniqueness theorem for a Markov chain.
+
+The local replacement and Fourier arguments build on Wen's treatment of unweighted interchange~\cite[Sections 10.2--10.6]{wen}. Misaki~\cite{unweighted} studies the unweighted ranked law and winding. At weight two, Chen~\cite[Theorem 1.1 and Proposition 3.1]{chen} obtains spatial estimates and contact bounds on even cubes assuming two spin estimates. Whole-cycle discrepancy is precisely the kind of information needed for~(7). Passing from it to ordered arcs, and compensating for the change of cycle weight under rerouting, are the two steps used here.
+
+Sections 5--8 adapt the pin, spatial comparison, zero-free trace and pressure arguments of OpenAI~\cite{spont,sphere} to one spin-$1/2$ per site. The spherical law in~\cite[Theorem 1.1]{sphere} concerns even cubes. We give the needed estimates below for all side lengths, including the flow construction and a harmonic selection argument at two real field values. No result from these preprints is used as a premise. Section 9 computes the drift for uniform split--merge. Section 10 shows why the pin estimate cannot be extended to general switch circuits at every weight.
+
+\section{Two colors inside an integer-color trace}
+
+For integer $N$, color each cycle independently and uniformly with one of $N$ colors. The color counts $n_i$ have the quantum measurement law for the diagonal occupation operators in the state proportional to $\exp(\beta\sum P_e)$ on $(\mathbb C^N)^{\otimes V}$. Indeed the unweighted mean permutation operator is $\exp(\beta\sum(P_e-I))$ by the Poisson generator, and tracing a permutation with diagonal constraints counts its compatible colorings. The same formula applies to arbitrary nonnegative rates.
+
+There is an immediate finite-size check. At any two distinct sites $x,y$, insertion of the swap $P_{xy}$ into the trace changes the number of cycles by $+1$ for a common cycle and $-1$ otherwise. With $s_{xy}$ their common-cycle probability,
+\[
+ N s_{xy}+N^{-1}(1-s_{xy})=\langle P_{xy}\rangle\le1,\qquad
+ \mathbb E\sum_i X_{L,i}^2\le\frac{1+N/V}{N+1}.
+\]
+The second bound adds the coincident-site contribution. It is exact for the uniform prior tilted by $N^{c}$. A separate argument is needed for (2), which controls normalization by a potentially small macroscopic mass.
+
+Given counts $n_3,\ldots,n_N$, the difference $n_1-n_2$ is a mixture of uniforms on
+$\{-r,-r+2,\ldots,r\}$, $0\le r\le n_1+n_2$. The conditioning commutes with the action of $\SU(2)$ on the first two colors, and the exponential is scalar on the representation factor of each irreducible summand. In a spin $r/2$ summand the indicated weights occur once. Thus in any subsequential limit of fractions $Z_i=n_i/V$, we can realize
+\[
+ D=Z_1-Z_2=R U,\qquad U\ \text{uniform on }[-1,1]
+ \text{ independent of } (R,Z_3,\ldots,Z_N).
+ \tag{3}
+\]
+This follows also at $R=0$ by coupling the discrete grids to one continuous uniform. We require only this joint marginal.
+
+For a rank limit $X$ write $M=\sum X_i$. The limiting fractions have law
+$Z_j=(1-M)/N+\sum_i X_i\mathbf1_{\{C_i=j\}}$ with independent uniform colors $C_i$ independent of $X$. Indeed, subtract the mean from each color indicator. The conditional variance of the tail after $k$ is at most $1/(k+1)$ before and after the limit. For constant $M=\rho$ put $Y_i=(Z_i-(1-\rho)/N)/\rho$. The $Y_i$ are nonnegative and sum to one. By (3), the conditional uniform radius of $Y_1-Y_2$ is at most $Y_1+Y_2$, since a larger interval would give positive probability to a negative coordinate. Hence
+\[
+ 3\mathbb E(Y_1-Y_2)^2\le\mathbb E(Y_1+Y_2)^2.
+\]
+Expansion gives $\mathbb E Y_1^2\le 2\mathbb E Y_1Y_2$. With $p=\mathbb E\sum_i(X_i/\rho)^2$, these moments are $(1+(N-1)p)/N^2$ and $(1-p)/N^2$. This proves (2). It is sharp. On a fixed connected graph the prior tends to uniform as time tends to infinity by finite irreducibility and symmetry, so the weighted law tends to Ewens$(N)$. Taking a diagonal sequence gives equality at $\rho=1$ by the elementary Ewens limit below.
+
+\paragraph{A random scale.} Suppose $N\ge3$. Let $A=(Z_1+Z_2-2/N)/(1-2/N)$. For $0<\epsilon<1/4$, (3) gives
+\[
+ \Pr(A>0,\ |D/A-1|\le\epsilon)\le \epsilon/(1-\epsilon).
+\]
+In fact $A$ is fixed given the other counts, and a uniform interval reaching $(1-\epsilon)A$ has density at most $1/(2(1-\epsilon)A)$. If, given $M>0$, the normalized ranks have law $\PD(a)$, the vector of their color fractions has distribution $\mathrm{Dirichlet}(a/N,\ldots,a/N)$. To see this, take a permutation with probabilities proportional to $a^{c}$, coloring its cycles uniformly. The number of permutations on $s$ elements counted with weight $b^c$ is $b^{\overline s}=b(b+1)\cdots(b+s-1)$ by inserting the last label. Thus color counts have probabilities
+$\binom{k}{s_1,\ldots,s_N}\prod_j(a/N)^{\overline{s_j}}/a^{\overline k}$. These are multinomial probabilities mixed by the indicated Dirichlet law, by beta integration. Pass to the ranked limit as above. If color 1 takes at least $1-c_N\epsilon$ of this mass, the displayed event holds for a sufficiently small fixed $c_N>0$, since $M$ cancels. Its probability is bounded below by a positive constant times $\Pr(M>0)\epsilon^{a(N-1)/N}$ by the beta density. This contradicts the upper bound for $a=1/N$. No independence between the scale and normalized ranks is needed in this argument.
+
+\section{A resampling identity for local changes of the clocks}
+
+For a box $B$ write $\mu_B(I)=|B\cap I|/|B|$ and $\lambda(I)=|I|/V$. At each fixed integer $r$ use a uniformly translated rectangular box with side lengths in $[r/2,4r^2]$ (one deterministic shape for each $L,r$ suffices). The condition is, for every $\delta>0$,
+\[
+ \lim_{r\to\infty}\limsup_{L\to\infty}
+ \Pr\left(\sup_{C,\ I\subseteq C}|\mu_B(I)-\lambda(I)|>\delta\right)=0,
+ \tag{4}
+\]
+where $I$ ranges over all consecutive cyclic arcs, including whole cycles. All estimates can be restricted to a subsequence. In practice one can use cubes of side $r$.
+
+\paragraph{The likelihood of a local change.} A uniform permutation on a fixed list of marked sites changes the cycle count. The likelihood correction for the original word also depends on its local clocks. We retain both effects. Put $b=\max(\theta,\theta^{-1})$. At fixed $k$, choose $k$ distinct sites in $B$ uniformly, then a uniform permutation $\tau$ of them. Let $A_B$ be the absence of boundary crossings in the first $u$ units of time, $0<u<\beta$. On this event let $\gamma$ be the internal permutation in that interval. Under the prior its mass function $p_B$ has full support since the internal graph is connected. Use the convention that the earliest map acts on the right. Define
+\[
+ R_B=\mathbf1_{A_B}\mathbb E_{\mathrm{marks},\tau}
+               \frac{p_B(\gamma\tau^{-1})}{p_B(\gamma)},\qquad
+ R=V^{-1}\sum_B R_B,\quad a=V^{-1}\sum_B\mathbf1_{A_B},
+\]
+summing over all translates. For fixed $k,r,u$ these are bounded, possibly by a very large constant. Replacing the internal early history in one box changes $R$ by $O_{k,r,u}(V^{-1})$ uniformly, because only overlapping clock neighborhoods matter.
+
+For any bounded test $F$ of the final permutation, and bounded Lipschitz $\psi$, the change of variable $\gamma\mapsto\gamma\tau$ gives
+\[
+ \mathbb E[\psi(R) R F(\pi)]
+ =
+ \mathbb E\left[\psi(R)\mathbf1_{A_B}
+   \theta^{c(\pi\tau)-c(\pi)}F(\pi\tau)\right]+o_L(1).
+ \tag{5}
+\]
+Here and below $\mathbb E$ uses the weighted history and any independent sampling. To check (5), fix the clocks outside the early internal region, use the prior on that region, and replace the argument of $\psi$ by its value with the internal clocks deleted on both sides. Then only the final internal permutation matters, and the change is exact. The cost of restoring $\psi$ is bounded by its Lipschitz constant times the oscillation just estimated times a bounded factor. The error is uniform for $|F|\le1$. The exponent has absolute value at most $k-1$ by transposition distance.
+
+Under the weighted law the expected number of clocks in any region is at most $b$ times its prior mean. This follows by integrating out one marked point of the Poisson series, since inserting one point multiplies the density by at most $b$. Hence $\mathbb E(1-a)\le C_r b u$. Write $d=b^{1-k}$. In (5) take $F=1$ and a cutoff $0\le\psi\le1$ equal to one below $d/4$ and zero above $d/2$. Then
+$d\mathbb E[\psi a]\le(d/2)\mathbb E\psi+o_L(1)$, so $\Pr(R<d/4)\le2C_r b u+o_L(1)$. Now use $\psi(R)=1/\max(R,d/4)$ in (5). Drop the boundary indicator at cost $O_{k,r,\theta}(u)$. This gives, uniformly over $|F|\le1$,
+\[
+ \mathbb E F(\pi)=
+ \mathbb E\left[\frac{\theta^{c(\pi\tau)-c(\pi)}}{\max(R,d/4)}
+                   F(\pi\tau)\right]+O_{k,r,\theta}(u)+o_L(1).
+ \tag{6}
+\]
+This argument requires neither independence of distant regions under the tilted law nor concentration of $R$ around a deterministic number.
+
+\paragraph{The law of the rerouting.} Cut at the marks. Label each incoming piece by its terminal mark, counting that mark and excluding the preceding one. Let $\sigma$ take each mark to the next mark along its old cycle. For example, if the old marked order is $(1\,2\,3\,4)$ and $\tau=(1\,3)$, the new cycles on the pieces are $(1\,4)$ and $(2\,3)$. Indeed, from terminal mark $i$ the new edge follows the old outgoing edge at $\tau(i)$, and the next terminal mark is $\sigma(\tau(i))$. Thus the new successor map on pieces is $\sigma\tau$. The old number of touched cycles is $K=c(\sigma)$ and the new number is $c(\sigma\tau)$. As $\tau$ varies, each permutation $\xi=\sigma\tau$ occurs once. Consequently
+\[
+ \frac{1}{k!}\sum_\tau \theta^{c(\sigma\tau)-K} F(\pi\tau)
+ =\frac{\theta^{\overline k}}{k!}\theta^{-K}
+   \sum_{\xi\in\mathfrak S_k}\frac{\theta^{c(\xi)}}{\theta^{\overline k}}
+    F(\pi\sigma^{-1}\xi),
+\]
+where permutations of the marks fix the other sites. On the right of (6) the input history, box and marks therefore have an extra weight
+\[
+ W=\frac{\theta^{\overline k}}{k!}\frac{\theta^{-K}}{\max(R,d/4)},
+\]
+and, independently, the new permutation of pieces is Ewens$(\theta)$ on $k$ letters. Untouched cycles are kept. By (6) with $F=1$, $\mathbb E W$ is arbitrarily close to one in the order $L\to\infty$ then $u\downarrow0$ at fixed $r,k$. Normalize by this expectation. For fixed $k$ the resulting input density is bounded above by a constant depending only on $k,\theta$ once $\mathbb EW\ge1/2$. The variable $R$ was averaged over possible marks, so conditionally on the input history and box the only change to uniform sampling without replacement is the factor $\theta^{-K}$.
+
+\paragraph{Why the pieces become small.} Fix $\epsilon>0$. Divide each circle longer than $\epsilon V$ into $\lceil 3|C|/(\epsilon V)\rceil$ consecutive almost equal pieces. For large $V$ each has length between $\epsilon V/5$ and $\epsilon V/2$ and there are at most $5/\epsilon$ such pieces. On the event of discrepancy at most $\epsilon/10$, each piece has box mass at least $\epsilon/10$. Take $r$ large enough that $|B|\ge20k/\epsilon$. Conditional on all other marks the weight for the remaining mark varies by at most a factor $b$, since adding it either hits a new cycle or does not. After removing all $k-1$ other marks, at least $\epsilon|B|/20$ possible choices remain in the piece, even if some removed marks lie in it. The conditional chance of hitting it is therefore at least $\epsilon/(20b)$, and the bound survives conditioning only on previous misses. Thus the chance that any piece is missed is at most $(5/\epsilon)(1-\epsilon/(20b))^k$. When none is missed, both the longest cut piece and the largest untouched cycle have normalized length at most $\epsilon$.
+
+Choose a subsequence where the original ranks converge. Take $k\to\infty$ sufficiently fast compared to $\epsilon\downarrow0$, then for each fixed pair choose $r$ large using (4) and the fixed-$k$ density bound, then $u$ small, then $L$ large along the subsequence. The normalized output of (6) still has the original rank limit and the two maxima tend to zero in probability.
+
+Write $w_i$ for the normalized lengths of the $k$ incoming pieces and $H=\sum_i w_i$. Given the Ewens cycle sizes, enumerate the cycles in decreasing order with ties broken uniformly at random. The letters of each cycle of size $j$ form a uniform $j$-subset. The sum of their weights has mean $jH/k$ and variance at most $(j/k)\sum_i w_i^2$ by sampling without replacement. In particular, for the new cycles $D$,
+\[
+ \mathbb E\!\left[\sum_D
+ \left(\sum_{i\in D}w_i-\frac{|D|}{k}H\right)^2
+ \ \middle|\ (w_i)_i,(|D|)_D\right]
+ \le\sum_i w_i^2\le H\max_i w_i .
+\]
+The last term tends to zero in expectation by boundedness. Sorting is a contraction in the maximum norm. Adding the untouched cycles changes that norm by at most their largest size, using zero padding. Along a further subsequence $H$ has a limit in law, say $M$. The ranked fractions of labels in the new Ewens cycles are independent of $H$ at every stage. Since their limiting sum is one, $M$ is the total mass of the limiting output. The ranked output therefore converges to $M P$ with independent $P\sim\PD(\theta)$. This proves the first part of Theorem~\ref{th:arc}.
+
+\paragraph{The Ewens limit.} For completeness the cycle containing label 1 of an Ewens$(a)$ permutation on $k$ letters has size $1+\mathrm{Binomial}(k-1,B)$ mixed by $B\sim\mathrm{Beta}(1,a)$, by counting its other members, their cyclic order and the weighted complement. Indeed, the probability of size $j$ is
+\[
+ \binom{k-1}{j-1}(j-1)!\,a\,\frac{a^{\overline{k-j}}}{a^{\overline k}}
+ =\binom{k-1}{j-1}\int_0^1 t^{j-1}(1-t)^{k-j}a(1-t)^{a-1}\,dt.
+\]
+The remainder given the removed cycle is again Ewens. Iteration and the binomial law of large numbers give the independent beta breaks. The expected remaining fraction after $j$ removals is at most $(a/(1+a))^j$, which justifies ranking and the limit, with total mass one.
+
+
+\section{A transverse field resolves the positions on each cycle}
+
+Suppose $\theta=N\ge2$ is integral. For the same boxes as in Section~2 assume
+\[
+ \lim_{r\to\infty}\limsup_{L\to\infty}
+ \mathbb E\sum_C\big(\mu_B(C)-\lambda(C)\big)^2=0.
+ \tag{7}
+\]
+The expectation before taking limits is the difference between the same-cycle probabilities for two uniform sites in one random box and two uniform sites in the entire torus, by averaging translations.
+
+Here is the point separating the cycle problem from a magnetization moment calculation. The constant Fourier mode alone does not describe a long arc. We transfer a zero-field estimate to each nonconstant mode by paying only a bounded factor for a field of order $V^{-1}$.
+
+Let $H_0=\beta\sum P_e$, $a=e^{-1/V}$, $Q$ count sites in color 2 and $B_f=\sum_i f_i E_{12}^{(i)}$ for real $f$ and matrix units $E_{ij}$. Since $a^Q$ commutes with $H_0$ and lies between $e^{-1}I$ and $I$,
+\[
+ \frac{\operatorname{Tr}(e^{H_0} a^Q B_f B_f^*)}
+      {\operatorname{Tr} e^{H_0}}
+ \le \frac1N\mathbb E\sum_C\left(\sum_{i\in C} f_i\right)^2 .
+\]
+For one cycle $C=(i_0,\ldots,i_{\ell-1})$ let
+$\widehat f_C(j)=\sum_s f_{i_s}e^{2\pi ijs/\ell}$. The left side is
+\[
+ \frac1N\mathbb E\sum_C\left(\prod_{D\ne C}
+ \frac{N-1+a^{|D|}}N\right)
+ \sum_{s=0}^{\ell-1}\sum_{t=0}^{\ell-1} f_{i_s}f_{i_{s+t}}a^t .
+\]
+Indeed two distinct insertions must be on one cycle, forcing color 2 on one intervening arc and color 1 on the other. Reversing the arc convention just transposes the quadratic form. At coinciding insertions $E_{12}E_{21}=E_{11}$, so the diagonal term has weight one. The cyclic quadratic form is
+\[
+ \frac{1-a^\ell}{\ell}
+ \sum_{j=0}^{\ell-1}
+ \frac{1-a\cos(2\pi j/\ell)}{(1-a)^2+2a(1-\cos(2\pi j/\ell))}
+ |\widehat f_C(j)|^2 .
+ \tag{8}
+\]
+All terms are nonnegative. The product outside it is at least $e^{-1}$, since $(N-1+a^d)/N\ge a^d$. For any fixed integer $j$, interpreted modulo $\ell$, and $\ell\ge\eta V$, the coefficient in (8) is bounded below by
+$(1-e^{-\eta})/[2(1+(2\pi j/\eta)^2)]$.
+
+Indeed $1-a\ge1/(2V)$ and the denominator is at most $V^{-2}+(2\pi j/\ell)^2$.
+
+Set $f_i=\mathbf1_B(i)/|B|-1/V$. By (7) each fixed Fourier coefficient of the discrepancy tends to zero in mean square uniformly over the cycles with $\ell\ge\eta V$, even with the maximum inside the expectation. To spell out the passage to arcs, put
+\[
+ \nu_C=\frac1{|B|}\sum_{s:i_s\in B}\delta_{s/\ell},\qquad
+ \nu_C^0=\frac1V\sum_{s=0}^{\ell-1}\delta_{s/\ell}
+ \quad\text{on }\mathbb R/\mathbb Z .
+\]
+The coefficients just controlled are those of $\nu_C-\nu_C^0$. On each interval $J$, $\nu_C^0(J)\le |J|+2/V$. Approximate the finitely many arcs of a fixed regular grid from above and below by continuous ramps, then approximate those uniformly by trigonometric polynomials. Both measures have mass at most one. The error at the endpoints is bounded using the comparison measure on the ramp neighborhoods. Inner and outer grid arcs now handle every interval by positivity, with a further error bounded by twice the mesh plus $O(1/V)$. On smaller cycles the discrepancy on an arc is at most $\eta+|\mu_B(C)-\lambda(C)|$. Sending $\eta$ to zero proves (4).
+
+In particular (7) requires no spatial estimate conditional on a specified order of marks. The commutation used in the operator bound is between the field and the Gibbs operator. $B_f$ need not commute with either.
+
+\section{A sharp scalar criterion for integer weights}
+
+Let $Q_1$ count sites of color 1 and define
+\[
+ p(h)=\lim_L V^{-1}\log\operatorname{Tr}e^{H_0+hQ_1},
+ \quad a_-=p'(0-),\quad \rho=1-Na_- .
+\]
+Convexity and symmetry give $0\le a_-\le1/N$. Then
+\[
+ \limsup_L\mathbb E\sum_i X_{L,i}^2\le\frac{\rho^2}{N+1}.
+ \qquad\text{Equality as a limit implies}\quad
+ X_L\Rightarrow\rho\,\PD(N).
+ \tag{9}
+\]
+Conversely this ranked law gives equality. This uses the derivative penalizing one color, which need not be determined by the opposite derivative for $N>2$.
+
+\paragraph{Pressure and extremal states.} We record the thermodynamic details used in (9) and later. For bounded, translation-invariant, finite-range interactions on fixed finite-dimensional site spaces, the pressure equals the maximum over translation-invariant states of mean entropy plus expected exponent per site. Indeed entropy subadditivity and tiling by fixed cubes show that mean entropy is the infimum of the normalized cube entropies, hence upper semicontinuous. The two-state mixture entropy bounds, differing by at most binary entropy, give affinity. The finite Gibbs variational principle on restrictions gives the lower bound on the limiting pressure, with boundary cost $O(L^2)$. Tiling a subsequence of periodic Gibbs states attaining the upper limit by fixed cubes and taking a locally convergent subsequence bounds its limiting entropy density above by the normalized entropy on each fixed cube of the limit. This proves the reverse bound, existence, and equilibrium of each such limit. Compactness is by diagonal extraction over finite regions. For a summed local perturbation the right derivative at zero is the maximum of its expectation over the unperturbed maximizing face, the left derivative the minimum. This follows by comparing maximizers at zero and at small fields and using compactness and upper semicontinuity.
+
+For use below, in an extreme translation-invariant state spatial averages on growing rectangles with all sides tending to infinity converge in mean square to their means. One elementary proof takes a subsequential weak limit of the joint functionals $\omega(A\,\bar B)$ for a bounded self-adjoint local $B$ averaged over the rectangles. Boundary errors vanish under fixed translations and commutators with fixed local operators tend to zero in norm. After shifting and scaling $B$ into $[0,I]$ the limit is a positive invariant functional dominated by $\omega$, hence a scalar multiple of it by extremality. This proves convergence of correlations against fixed $A$. To get mean square, apply the Hilbert space mean ergodic theorem to the three commuting translations in the state representation. Rectangular averages converge to the invariant projection (also along variable side lengths), and the correlations just computed determine that projection on the dense local vectors. In particular it sends $B$ applied to the state vector to its mean times that vector.
+
+\paragraph{From local boxes to the full cube.} For the coloring of a growing rectangle in any fixed periodic local limit, the marginal fraction of each color has all limit points supported on $[a_-,1]$. Indeed its restriction to the commuting diagonal algebra is a stationary classical process. More explicitly, the equilibrium face is compact metrizable and convex. Its extreme points are extreme invariant states by affinity. The Choquet representation and the preceding mean-square statement give the support assertion, since every equilibrium color mean is at least $a_-$. The local limit of periodic zero-field Gibbs states retains the full color rotation symmetry. Its box marginal commutes with the common color rotations, so (3) applies also to the limiting box fractions. Subtract $a_-$ and divide by $\rho$ when positive, just as in Section~1. For clarity, write $Y_j=(Z_j-a_-)/\rho$ for the limiting rescaled fractions. Their exchangeability and the radius bound give $\mathbb E Y_1^2\le2\mathbb E Y_1Y_2$. Since
+$N\mathbb E Y_1^2+N(N-1)\mathbb E Y_1Y_2=1$, we obtain
+$\mathbb E(Y_1-Y_2)^2\le2/[N(N+1)]$.
+When $\rho=0$ the limiting color fractions are all $1/N$. In both cases
+\[
+ \limsup_{r\to\infty}\limsup_{L\to\infty}
+ \mathbb E\sum_C\mu_B(C)^2\le \rho^2/(N+1)
+\]
+for fixed cube sizes $r$ in the inner limit. To justify uniformity over local limits, for $Z_1(B)$ the expectation of $(a_- -Z_1(B))_+$ on any large cube is bounded by that on a fixed smaller cube plus the uncovered fraction, by convexity and translation invariance. If a sequence of equilibrium states and growing cubes violated the support assertion, pass to a local limit of the states first and then let the smaller cube grow. The same argument works for rectangular shapes with minimum side tending to infinity. In the moment calculation use $\mathbb E (Z_1-Z_2)^2=(2/N)\mathbb E\sum_C\mu_B(C)^2$, which follows by coloring. More explicitly, by translation averaging at fixed $L,r$,
+\[
+ 0\le \mathbb E\sum_C(\mu_B(C)-\lambda(C))^2
+ =\mathbb E\sum_C\mu_B(C)^2-\mathbb E\sum_i X_{L,i}^2 .
+\]
+This proves the global bound and gives (7) whenever the last expectation converges to the upper bound.
+
+By Sections~2--3 every limit in the equality case has the form $M P$. Write $p_L$ for the finite-volume pressure. For $b<a_-$ and $h<0$, commutation of $Q_1$ with $H_0$ gives
+\[
+ \Pr(Z_1\le b)\le \exp\{V[p_L(h)-p_L(0)-hb]\}.
+\]
+For fixed $h<0$ close enough to zero the bracket has strictly negative limit. Thus each limiting global color fraction is at least $a_-$ almost surely. In the coloring formula of Section~1, the colored fraction of the ranked $P$ in color 1 has support down to zero independently of $M$. Indeed $Z_1=(1-M)/N+M U_1$ where $U_1$ has the $\mathrm{Beta}(1,N-1)$ law independent of $M$. On $M>\rho$ the lower endpoint $(1-M)/N$ is strictly below $a_-$. Thus $M\le\rho$ almost surely. Equality in (9) gives $\mathbb E M^2=\rho^2$ by continuity of the sum of squares, so $M=\rho$. This also proves the converse. At $N=2$, $Q_1=V I/2+\sum_i S_i^3$. The spin pressure is even by a color interchange, so $a_-=1/2-m$ and $\rho=2m$.
+
+For (1) it now suffices to prove the lower half of (9) at two colors, without assuming the value or strict positivity of $m$. We do this in Sections~5--8.
+
+
+\section{Two-color estimates on a finite time circle}
+
+Sections 5--8 use qubits. We follow the finite pin method of~\cite{spont,sphere}. The additional pins below make an induction possible. They convert a simultaneous avoidance event into a single return probability in an environment with more pins. The goal is to compare second moments at different spatial scales without a lower bound on the magnetization. Constants $C,c$ may change between occurrences. A subscript $\beta$ allows dependence on the fixed exchange time.
+
+\subsection{A simultaneous avoidance estimate}
+
+Identify time $\beta$ with time zero. A cycle of $\pi$ then traces a closed trajectory on the time circle, taking one period for each of its sites. In addition to the exchange clocks, allow a finite set $E$ of prescribed line points at deterministic time slices, called pins. Weight by $2^{c_E}$ where $c_E$ counts cycles missing all pins. Write $\Pr_E$ for this law. For a set $T$ of $s$ additional points at a common instant, disjoint from $E$, put $P=E\cup T$. Under $\Pr_P$ let $\sigma$ be the next-pin permutation of $P$, always using strictly positive travel. Then
+\[
+ \Pr_E(\text{all cycles meeting }T\text{ miss }E)
+ \le (2r_T)^s,\qquad
+ sr_T=\mathbb E_P|\sigma(T)\cap T|.
+ \tag{10}
+\]
+Cut at every pin layer, keeping all sites of these layers as distinct variables. A real polynomial is stable if it has no zero when all variables lie in the open upper half-plane. The unweighted wiring permutation $\xi$ between layers has real stable polynomial $\mathbb E\prod_i(x_i+y_{\xi(i)})$. Indeed deterministic wiring is stable, and each independent Bernoulli transposition partially symmetrizes the output variables, preserving multiaffine stability~\cite[Theorem 4.20]{bbl}. Poisson layers follow by time subdivision, since the chance of two or more rings in one bin summed over bins tends to zero at fixed volume. Independent Bernoulli switches and deterministic transport are also allowed.
+
+For each unpinned wire point set its two variables equal to $t$ and take the coefficient of $t$. This preserves stability up to zero by identification, differentiation and real specialization. Along a path the factors $(x+t)(t+y)$ become $x+y$, while closing a loop gives the factor 2. The result is $\mathbb E[2^{c_P}\prod_{i\in P}(x_i+y_{\sigma(i)})]$. Differentiate in the $x$ variables of $P\setminus T$ and set all $x$ to zero. After normalization this is the stable generating polynomial of $\sigma(T)$. Negative association~\cite[Theorem 4.9]{bbl} bounds the probability of containing all of $T$ by the product of the individual inclusion probabilities, at most $r_T^s$. This event is the one on the left of (10). The unnormalized weights satisfy $2^{c_P}\le2^{c_E}\le 2^s2^{c_P}$, proving (10). No monotonicity of the probability of any event under adding pins was used.
+
+Introduce one extra stationary line per site with one mandatory pin on each extra line. At the seam, exchange each extra line with its site independently with probability $q$, $w=1-q$. A successful switch inserts the extra pinned line into that cycle. A real cycle of length $\ell$ therefore has integrated weight $1+w^\ell$ if it misses the other prescribed pins. In all sparse estimates, $E$ includes these mandatory pins. A real contact with the seam is taken just after its switches. The real trajectories can equivalently be followed with a stop at every successful switch, ignoring the duration of a visit to an extra line.
+
+\subsection{Exposure and the exact first moment}
+
+Under $\Pr_P$, expose all cycles avoiding $P$, including their complete trajectories and the outcomes that touch them. Call their positions blocked, and all remaining real positions holes. Given this exposure, the fresh motion on the holes uses independent rate-one exchanges on currently available hole pairs and deterministic transport when an exposed line jumps through a hole, the hole moving in the opposite direction. The unused switches have their original laws. Condition this fresh experiment on every remaining cycle meeting $P$. This is exactly the conditional law. To verify it, first propose a set of real starting labels for the exposed lines. Use one independent family of clocks for edges with at least one proposed label present, and a second for all other edges. The predictable selection gives the original rates, and the proposed paths use only the first family. Require closure of the proposed set and avoidance of the pins, then require all residual cycles to hit a pin. Every realization now belongs to a unique proposal. Its only extra weight is the fixed factor from the exposed cycles. This proves the disintegration, with a positive conditioning probability for almost every exposure.
+
+For a fresh wiring between cut layers let $\Pi$ denote its row permutation matrix and $K$ its mean. All minors of $\Pi$ have expectations equal to the corresponding minors of $K$. At a Bernoulli transposition the two matrices differ by rank one, so every minor is affine between them. Independent products use Cauchy--Binet and continuous time uses subdivision. For a union of layers use the block cyclic wiring, with independent factors conditional on the exposed paths before the all-hit conditioning. In particular for arbitrary $D$,
+$\mathbb E\det(I-D\Pi)=\det(I-DK)$. Put $D=W\oplus I_Q$ for the pins and their complement $Q$. An internal cycle makes the left integrand zero. Otherwise elimination along the paths gives $\det(I-W\Pi_\sigma)$ for the next-pin matrix. On the right the constant term is $\det(I-K_{QQ})$, the all-hit probability. Comparing linear terms after taking the Schur complement gives the conditional mean next-pin matrix
+\[
+ K_{PP}+K_{PQ}(I-K_{QQ})^{-1}K_{QP}.
+ \tag{11}
+\]
+The inverse has the usual convergent geometric series since $K_{QQ}$ is substochastic and $I-K_{QQ}$ invertible. This identifies the first moment with that of a walk refreshing the free motion on every traversal. It says nothing about joint independence of successive arcs in the real history.
+
+\paragraph{A single traversal.} A one-turn fresh walk starting on the test slice, ignoring other real stops but killed by the switches, has row kernel $U=wK_0$ with $K_0$ doubly stochastic. Each surviving path has passed exactly one seam and its switch there must have failed. At intermediate slices heat evolution on hole edges and forced bijections are doubly stochastic. Further, unconditionally under every $\Pr_P$ the factorial moment densities of any $j$ distinct physical clock rings are at most $2^j$ relative to the rate-one product intensities. To see this, delete the $j$ rings in the Poisson integral. Each insertion splits or joins two strands and changes the number of avoiding cycles by at most one.
+
+\subsection{Geometry for sparse blocked sites}
+
+We supply two elementary geometric details used at two different scales below. All distances in the geometry are maximum-norm distances, wrapped on a torus. Fix $\alpha=1/100$. Call $T$ sparse if for each ball of radius $h$ it has at most $C_s(1+h)^\alpha$ points there. Take $C_s$ a sufficiently large fixed absolute constant.
+
+\paragraph{Component bound.} If each specified sparse set of blocked sites has probability at most $\gamma^{|T|}$ of being entirely blocked, with $\gamma$ small, then for clusters joined at distances at most eight,
+\[
+ \Pr(\text{a blocked path from }z\text{ reaches distance }h)
+       \le C e^{-c h^\zeta}
+ \tag{12}
+\]
+for some $\zeta>0$. Take $h_j=h_0 A_0^j$ with $h_0$ large fixed and $A_0^\alpha>4$, $A_0\ge100$. A crossing at scale $j$ contains crossings of scale $j-1$ from its start and from the first point reaching distance $h_j/2$. Their truncated ranges are separated by at least $h_j/4$. Recursing gives $2^j$ leaves. A ball of radius less than $h_k/8$ meets at most $2^{k-1}$ leaves for $1\le k\le j$, by their first separating branch. Hence the leaves are sparse, even if each is replaced by up to six sites in a bounded neighborhood with the initial separation chosen large enough. The number of choices of all descendant roots is at most
+$\prod_{k=1}^j(C h_k^3)^{2^{j-k}}\le C_1^{2^j}$.
+A union bound proves (12), with constants uniform for small enough $\gamma$. This works also for a finite subset lifted from a box of radius $L/5$ and declared vacant outside, by truncating crossings on the torus or projecting the sparse witnesses.
+
+\paragraph{Detours.} For a finite blocked subset of $\mathbb Z^3$, thicken each such cluster $C$ by distance four and fill in all finite nearest-neighbor components of the complement, giving a hull $H$. The thickened set is nearest-neighbor connected, since the radius-four lattice cubes of successive sites intersect. The hull lies in its bounding box. Hulls are nested or disjoint. Indeed distinct thickenings are disjoint connected sets, so each is wholly in one component of the complement of the other. If one lies in a finite component its filled hull does too, since the other thickening is connected to infinity avoiding it. If each lies in the unbounded component of the other, any finite complementary component of one connects to its thickening avoiding the other, and the hulls are disjoint.
+
+The outer vertex boundary of $H$ is connected by maximum-norm steps of one. Here is a proof. The nearest-neighbor cut edges between $H$ and its exterior form one class under adjacency by belonging to a common unit square. Otherwise a proper class has even intersection with each unit square, since all cut edges of that square are in one class. It then has even intersection with every finite closed walk, by commuting coordinate steps and canceling inverse steps. But two cut edges in different classes can be joined on the inside and outside by paths, forming a walk crossing that class once. The exterior endpoints of adjacent cut edges are at maximum distance at most one. Each exterior endpoint is at distance five from $C$ and at least four from all other blocked clusters. Interpolating the steps by coordinate paths therefore gives an unblocked nearest-neighbor route within the enlarged bounding box.
+
+For each maximal hull choose one such exterior representative. Map its sites to this representative and leave other sites fixed, using this map $r$ only once. Every lattice edge has an unblocked route between its images inside the enlarged boxes of its incident hulls and the edge itself. For an edge between two distinct maximal hulls, travel along the first outer boundary to the opposite endpoint, traverse the original edge backwards, then use the second outer boundary. The clearance just proved guarantees that both endpoints are unblocked. Use simple routes. By (12), the largest diameter, including thickening, of a hull containing a given point has a stretched-exponential tail uniformly in the point. Indeed for diameter in $[n,2n)$ some cluster site within $O(n)$ belongs to a cluster reaching distance at least $c n$ for large $n$; sum over sites and dyadic $n$. Thus the radius of the route from a specified edge and the displacement of a specified vertex have uniform moments of every order.
+
+\subsection{Induction over deterministic pin sets}
+
+We claim that for all sufficiently large fixed $\beta$, $L\ge L_*(\beta)$, $L^{-5/2}\le q<1$ and any additional deterministic real pins,
+\[
+ \Pr_E(T\text{ entirely blocked})\le p^{|T|},
+ \qquad p=\beta^{-9/10},
+ \tag{13}
+\]
+for sparse tests at a common deterministic slice. A downward induction is possible because the estimate on the right side of (10) is taken under the law with the extra test pins. First restrict real pins and tests to a finite time grid including the seam, of mesh at most $p^{12}$. Use downward induction on real pin sets. If every grid point is pinned the claim is immediate. For a nonempty test disjoint from $E$, use the hypothesis for $P=E\cup T$. All geometric estimates in this step are under $\Pr_P$.
+
+At any deterministic time, six given distinct sites are blocked with probability at most $Cp^6$, by looking back to the previous grid time and paying $O(p^{12})$ for any incident ring. For $n$ sparse sites, either at least half were blocked on the grid or at least $n/2$ had an incident ring. The latter requires at least $\lceil n/4\rceil$ distinct rings among at most $6n$ edges in that interval. The factorial bound and the factorial denominator give a probability at most $(Cp^{12})^{\lceil n/4\rceil}$. Taking subsets in the first alternative gives a combined bound $(C\sqrt p)^n$. Thus (12) applies at each deterministic time.
+
+Put $A=\lceil C_0\beta\rceil$ for a large absolute $C_0$. Fix an anchor at each test point. At a fixed slice lift the holes in the ball of radius $\lfloor L/5\rfloor$ around a test site $z$, declaring all other sites in $\mathbb Z^3$ available. We use the following regularity requirements.
+
+\begin{itemize}
+\item Every ball of a sufficiently large fixed radius $M_0$ centered within $10A$ of $z$ contains at most five blocked sites.
+\item For every site $x$ in the lift the diameter of any maximal hull containing it, increased by one, is at most $C(1+\operatorname{dist}(x,z))^\nu$, where $\nu=1/300$.
+
+\end{itemize}
+For the second requirement first impose the bound for $\operatorname{dist}(x,z)>3A$ using the tail after (12). Inside $3A$, except with probability $C e^{-c A^{\zeta'}}$, no hull meeting this ball has diameter above $A$. Then any such hull has a cluster of at most five sites by the first requirement, since a connected set with six sites contains six within a ball of radius 40. Thus the bound holds there with an absolute constant. Include the exclusion of diameter above $A$ inside $3A$ in the regularity event. The probability of an irregular slice is at most
+\[
+ \Delta=C A^3p^6+C e^{-cA^{\zeta'}}=O(\beta^{-12/5})
+ \tag{14}
+\]
+for some $\zeta'>0$. Take $L$ large compared with $A,M_0$. Whenever at most five sites are removed from $\mathbb Z^3$ the rest stays connected, since a finite component would have to be blocked on six disjoint axial rays from one site, and there is just one infinite component. For any fixed distance bound, two available sites within that distance can be connected inside a fixed larger ball if at most five sites there are blocked. Otherwise pass to a limit of the blocked sets on growing balls, contradicting connectivity. Choose $M_0$ large enough for this assertion for distances up to 100 and the preceding cluster test.
+
+On a regular slice two estimates hold, writing $\mathcal D(v)$ for the sum of squared differences on available nearest-neighbor edges.
+
+\begin{itemize}
+\item For nonnegative $v$ supported within $A$ of $z$, $\|v\|_2^{10/3}\le C\mathcal D(v)\|v\|_1^{4/3}$. Extend at missing sites within $A+1$ by a nearest available neighbor, zero farther away. The one-norm increases by a bounded factor, the two-norm does not decrease, and the energy increases by a bounded factor by the local paths just established. On the full lattice the bound follows by splitting the Fourier integral at frequency $s\le1$, giving $Cs^3\|v\|_1^2+Cs^{-2}\mathcal D(v)$ for the squared two-norm, and optimizing (use $\|v\|_2\le\|v\|_1$ for large energy).
+\item From each available $y$ within $A$ of $z$ there is a flow of divergence $\mathbf1_y$ on the infinite lifted available graph with magnitude at edge $e$ bounded by $C(1+\mathrm{dist}(e,y))^{-\kappa}$, $\kappa=2-3\nu=1.99$. On the full lattice use the mean oriented crossings of unit cube faces by a ray from the center of the cube at $y$ in a uniform direction. Its divergence is the point source and the solid angle of a face is $O((1+\mathrm{dist}(e,y))^{-2})$. Route each edge by the preceding hull map. If $y$ is moved, join $y$ to its image by a bounded local path, since nearby hulls have bounded size. To check the decay, a route reaching a given edge at distance $l$ from $y$ starts within $C(1+l)^\nu$ of it. Indeed inside $3A$ hulls are bounded, and outside $3A$ their size is at most $C(1+\mathrm{dist}(\cdot,y))^\nu$ with $\nu<1$. There are $O((1+l)^{3\nu})$ possible starts, each with original decay of order $(1+l)^{-2}$, adjusting the constant for bounded $l$. This proves the simultaneous bound.
+
+\end{itemize}
+Taper the flow linearly between distances $L/12$ and $L/7$ from $z$, project to the torus and use summation by parts. The divergence error has two-norm at most $CL^{1/2-\kappa}$, by $O(L^{-1})$ variation per edge and the decay in the annulus. Given a sparse list of $s$ anchors and arbitrary subprobabilities $\lambda_i$ on holes within $A$ of their anchors, zero at irregular anchors, summing these flows gives
+\[
+ |\langle\textstyle\sum_i\lambda_i,v\rangle|
+ \le C(s A^\alpha)^{1/2}\mathcal D(v)^{1/2}
+          +Cs L^{1/2-\kappa}\|v\|_2 .
+ \tag{15}
+\]
+Indeed the absolute inner product of two point flows is bounded by $C(1+D)^{3-2\kappa}$ for source distance $D$. Split into balls of radius $D/2$ about the sources and dyadic shells outside, using volume growth at most cubic. There are $O(A^\alpha)$ anchors within $4A$ of any one anchor and the more distant shells sum by $2\kappa-3>\alpha$. This proves the squared norm bound in (15).
+
+\paragraph{The return probability.} It remains to bound $r_T$ in (10). Work conditionally on the exposure and use (11). Ignore the other real stops, which can only increase the probability of returning to $T$ before the mandatory extra-line stops. On the test slice put $\eta=\mathbf1_T$, $U=wK_0$ as above. Set $F=1$ on $T$ and $F=UF$ off $T$ for the hitting probability, $g=F-\eta$, $0\le g\le1$. With $\mathcal E(g)=\langle g,(I-U)g\rangle\ge q\|g\|_2^2$, expansion gives
+\[
+ \langle\eta,UF\rangle
+ =\langle\eta,U\eta\rangle+\langle(U+U^*)\eta,g\rangle-\mathcal E(g).
+ \tag{16}
+\]
+The expectation of the left side bounds $sr_T$ from above. The identity follows by taking $\langle g,F-UF\rangle=0$.
+
+For the direct term kill the one-turn walk on leaving the radius-$A$ ball about its starting point. Lost mass in expectation is at most $(C\beta)^A/A!\le Ce^{-c\beta}$ in either direction. An exit requires $A$ ordered steps from the actual clocks supplying forced transports or independent fresh clocks. The factorial bounds apply to each ordered path since a traversal uses each physical time only once. No independence between repeated turns is being invoked. By (14) and Markov's inequality the fraction of irregular time for this anchor is at most $1/100$ except with probability $100\Delta$. On regular intervals the squared two-norm $H$ of a killed unit packet has derivative at most $-cH^{5/3}$ by the first estimate above. Other intervals and forced transports do not increase it. Integrate on each half turn, using the adjoint on the second half and Cauchy--Schwarz at the midpoint. This bounds any one-turn killed entry by $C\beta^{-3/2}$ on the good event. Hence the direct term in expectation is at most
+$Cs(e^{-c\beta}+\Delta+A^\alpha\beta^{-3/2})$.
+
+For each cross term propagate the test packets in the corresponding direction to elapsed time $v\in[\beta/3,2\beta/3]$ and propagate $g$ back from the end by the adjoint suffix to give $Y(v)$. Discard escaped mass and packets at irregular anchors on this slice, costing at most $Cs(e^{-c\beta}+\Delta)$ in expectation since $\|Y\|_\infty\le1$. Apply (15) and average over $v$. Along the suffix $\int \mathcal D(Y(v))\,dv\le\mathcal E(g)$, since the full norm loss is at least twice the integrated heat energy and $\|g\|^2-\|Ug\|^2\le2\mathcal E(g)$, also with $U^*$ in place of $U$. Moreover $\|Y\|_2\le\|g\|_2$. Thus the two remaining pairings together are at most
+\[
+ C\left(\sqrt{s A^\alpha/\beta}
+       +s L^{1/2-\kappa}/\sqrt q\right)\mathcal E(g)^{1/2}.
+\]
+Absorb by (16) and divide by $s$. Since $s\le C L^\alpha$,
+\[
+ r_T\le C\big(e^{-c\beta}+\Delta+
+ A^\alpha\beta^{-3/2}+A^\alpha/\beta+L^{\alpha+1-2\kappa+5/2}\big)<p/2
+\]
+for large $\beta$ then sufficiently large $L$. The last exponent is negative. Equation (10) completes the induction. Any finite prescribed times can be added to the grid, proving (13).
+
+
+\section{From the return estimate to a spatial bound}
+
+Write $X,Y,Z$ for the three half-Pauli matrices, with $Y$ purely imaginary in the $Z$ basis. Use a field $h=-\log w>0$ in one direction, denoting the corresponding Gibbs state by $\langle\cdot\rangle_h$. With only the mandatory extra pins the model of Section~5 is exactly this state for diagonal color measurements, by factoring out $e^{hV/2}$. Conditional on the underlying clock word, a cycle of length $\ell$ is a hole cycle with probability $(1-w^\ell)/(1+w^\ell)$. The others are exposed and have fair independent colors. Hole cycles have the favored color.
+
+\subsection{Fields and nonvanishing}
+
+Following~\cite{sphere}, the field comparison and the later replica argument use two consequences of the same finite-dimensional observation. In any common qubit basis the symbol of an exchange layer between input vectors $(1,x_i)^t$ and output covectors $(1,y_i)$ is proportional to $\mathbb E\prod_i(1+x_i y_{\xi(i)})$. It is nonzero on the open unit polydisk, by substituting $i(1+x)/(1-x)$ and $i(1-y)/(1+y)$ in the stable symbol of Section~5. Suppose that immediately before each exchange layer we apply a tensor product of single-site matrices sending $(1,x)^t$ for $|x|\le1$ to a nonzero multiple of $(1,\phi(x))^t$, $|\phi(x)|<1$. Then the trace of the cyclic product is nonzero. In fact the new symbols are nonzero on input disks of radius $1+\epsilon$ and output disks of radius 1 by compactness. For each trace pairing contract
+$A+Bx+Cy+Dxy$ to $A+D$. At fixed other variables substitute $x=r z,y=s z$ at radii inside the disks with $rs>1$. The constant term is nonzero and if $D\ne0$ the root product gives $|D|rs\le |A|$. The contraction stays nonzero. Repeat for every pair.
+
+In the $Y$ eigenbasis the field $e^{zY}$ contracts the disk for $\Re z>0$. Real determinant-one matrices in the $Z$ basis preserve the disk projectively, since the other coordinate is $\xi=i(1-x)/(1+x)$ in the upper half-plane. Consequently
+$e^{hY/2} e^{hz f Z}e^{hY/2}$ is a strict contraction in the above sense for $|f|\le1$, $0<h\le1$ and $|\Im z|<1/4$. After the first half-field, $|x|\le e^{-h/2}$, so $\sin(\arg\xi)\ge\tanh(h/2)>h/4$. The middle factor changes the argument by at most $h|\Im z|$ and the last factor contracts again.
+
+\subsection{The transverse square}
+
+For a rectangular partition with sides in $[R/2,4R]$, $R\le L$, take real $|f_i|\le1$ summing to zero on every cell. Choose $q=R^{-5/2}$, with $R$ sufficiently large at fixed $\beta$. At the cut let $\mathcal H$ be the hole set. Write $K$ for the row kernel of one fresh turn on these sites, with switches omitted. Let
+\[
+ G=(I-wK)^{-1},\quad u=qG f_{\mathcal H},\quad
+ e_i=\sum_j K_{ij}(u_i-u_j)^2 .
+\]
+Here $|u|\le1$ coordinatewise and $\sum e_i=2\langle u,(I-K)u\rangle\le CqV$ by double stochasticity and the resolvent equation.
+
+For a transverse axis take $D_f=\sum f_i Z_i$ in field direction $Y$. Then
+\[
+ \langle D_f^2\rangle_h=\tfrac14\sum f_i^2+
+ \tfrac12\mathbb E_h\sum_{i\ne j\in\mathcal H} f_i f_j G_{ij}.
+ \tag{17}
+\]
+To verify this, given the exposed trajectories but before imposing the all-hit condition, let $\Pi$ be the fresh hole permutation. Integration over the switches gives conditioning weight $\det(I-w\Pi)=\prod(1-w^{|C|})$ on the fresh cycles. Hence the conditional mean of $(I-w\Pi)^{-1}$ is $G$, by averaging the adjugate and determinant separately using the minor identity in Section~5.2. Given the original word, the inverse entry at two distinct positions of the same cycle is $w^t/(1-w^\ell)$ if the directed distance is $t$. Multiplying by the probability the cycle is a hole cycle gives $w^t/(1+w^\ell)$. This and the opposite orientation are exactly the two color traces of a pair of spin flips with factor $1/4$ each. Different cycles give zero and the site squares are $I/4$. This proves (17).
+
+For any cell $B$,
+\[
+ \mathbb E_h\left|\sum_{i\in\mathcal H\cap B} f_i\right|
+       \le C\sqrt{|B|/q}.
+ \tag{18}
+\]
+Indeed for $T=\sum_{i\in B} f_iY_i$ the transform $\langle e^{zT}\rangle_h$ is zero-free for $|z|<h$ by the positive real parts of the single-site fields in Section~6.1. Its analytic logarithm vanishes at zero and has real part at most $h|B|/2$ on that disk. Borel--Carathéodory and Cauchy's inequality give variance at most $C|B|/h$. Translation invariance gives mean zero. The conditional mean given the exposed lines is half the sum in (18), proving it by Jensen.
+
+\subsection{Approximation by a cell constant}
+
+Track the hole trajectories with no fresh jumps, retaining all forced transports. These lines induce a bijection $\phi$ on the cut holes. Join $i$ to $\phi(i)$, and join two cut starts whose lines are nearest neighbors on a positive interval. Call this graph $\Gamma$. Each endpoint edge costs
+$(u_i-u_{\phi(i)})^2\le C_\beta e_i$
+by requiring no fresh jump. A contact of duration at least $\delta\le1$ at fixed positions costs
+$(u_i-u_j)^2\le C_\beta(e_i+e_j)/\delta$.
+Require exactly one fresh jump from line $i$ to line $j$ in the interval and compare through $\phi(j)$, using jump rates bounded by six. Every actual hole cycle stays inside one component, since actual hole exchanges switch between contacting lines. Each component therefore has at least one successful switch. Conditional on the word and the diagonal coloring, switches are independent with probability $q$ on favored sites and absent elsewhere (expand $1=w+q$ on each favored site). Thus
+$\mathbb E_h\#\mathrm{components}(\Gamma)\le qV$.
+
+Here are details ensuring these costs can be used in cells even when some components are small. Set $d=\lceil C_2\beta\rceil$ with a sufficiently large absolute constant. Tile the torus by boxes of sides between $d$ and $2d$ by dividing the coordinate circles into nearly equal intervals. On this grid mark a box bad if any of the following occurs.
+
+\begin{itemize}
+\item Within distance $10d$ of the box at the cut some radius-$M_0$ ball contains six blocked sites.
+\item From within that neighborhood a chronological or reverse chronological nearest-neighbor path of $\lfloor d/20\rfloor$ distinct physical rings occurs during one period.
+\item Among rings incident to sites within $15d$ there is one within $\delta$ of the seam or a pair less than $\delta$ apart. Call this a time flag.
+
+\end{itemize}
+For any collection of separated leaves in the tree proof of (12), at $m$ prescribed leaves of the first type the bound is $(C d^3 p^6)^m$ by (13). The six sites may be selected in at most $C d^3$ ways per leaf, with $M_0$ fixed. Their union is sparse by the ball count in Section~5.3, increasing $C_s$ once before choosing $\beta$ and taking the leaf separation sufficiently large in coarse units. At $m$ prescribed leaves of the other types the joint bound is
+$(C d^3(C\beta)^{\lfloor d/20\rfloor}/\lfloor d/20\rfloor!+C_\beta\delta)^m$.
+Indeed their neighborhoods are disjoint, so the factorial estimates for the distinct witnessing rings integrate as a product. At least half the leaves are of the first type or at least half of the other types. Sum over the choice of that subset. Since $d^3 p^6=O(\beta^{-12/5})$, (12) follows on the coarse grid for large enough $\beta$ and $\delta$ sufficiently small at fixed $\beta$.
+
+\paragraph{Routes through good boxes.} In a good box choose a representative cut hole. Cut holes in the same or adjacent good boxes can be joined to these representatives by $C_\beta$ contacts of duration at least $\delta$. In detail, follow a coordinate path in the union of the boxes, replacing blocked vertices by available neighbors and using the bounded local paths from Section~5.4 between successive replacements. All positions are unchanged in the initial time interval of length $\delta$ by the absence of a time flag. The same argument works between nearby representatives along a path of good boxes. Also any spatial realization of a $\Gamma$ edge that visits a good box stays within $d/2$ of the visited position. Such a realization consists of at most two consecutive pieces of forced lines, one possibly reversed, and at most one unit step. A longer excursion would give a forbidden ordered subpath of $\lfloor d/20\rfloor$ steps, beginning in the specified neighborhood, in one of the two time directions.
+
+Let $n=\lceil R^{1/200}\rceil$, $\delta=R^{-1/8}$, with $R$ large enough that $10^6dn<R$. Lift each partition cell $B$ separately to the lattice, pad its coarse window by $1000n$ boxes, and count only bad boxes in that window as blocked for the hull construction of Section~5.3. Except with probability at most $C_\beta R^3\exp(-c n^\zeta)$ per cell all clusters there have diameter at most $2n$. For this bound truncate a path at its first excursion to distance $n$ from its start, where projection is injective and preserves the distances used. On usable cells extend a function to every site $x$ by taking $U(x)$ equal to $u$ at the representative of the image of the coarse box of $x$ under the once-applied hull map. These images are good and stay inside the padded window near the cell.
+
+For neighboring sites in that cell the difference squared of $U$ is bounded by
+\[
+ C_\beta n^6\delta^{-1}\sum_{i:\,\mathrm{dist}(i,x)\le C_\beta n}e_i .
+ \tag{19}
+\]
+The route between the two image boxes uses $O(n^3)$ good boxes and lies within $O(n)$ coarse units. Lift it by the local paths and telescope with Cauchy--Schwarz, allowing even $O_\beta(n^3)$ uses of a site. The same bound controls $(u_x-U(x))^2$ at a cut hole, with two exceptions. Exclude sites within $100n$ boxes of a time flag and holes in components of $\Gamma$ of size at most $C_\beta n^3$ for a sufficiently large constant.
+
+To justify the last comparison, outside a hull the local path suffices. Inside a maximal hull $H$ take a simple $\Gamma$ path to the first cut start outside its projection. Such a path has length at most the number of sites above $H$, hence $O_\beta(n^3)$, unless the small-component exception applies. Any edge realization leaving the hull crosses a good exterior boundary box of clearance at least four from all bad boxes. The no-excursion observation confines both ends to within one coarse step of that box, so no such edge can wind to another lift of the hull. Edges staying inside it are local already. Every contact used has a fixed-position interval of length at least $\delta$, since otherwise its endpoints would give a time flag in the excluded neighborhood. At the exit use the clearance to reach the exterior box's representative by good boxes and follow the outer boundary to the representative defining $U(x)$. This proves (19) also for this comparison.
+
+Take $c_B$ the cell average of $U$ on usable cells, zero otherwise. The rectangular Poincaré inequality costs $CR^2$ (apply the one-dimensional telescoping bound in each coordinate). Each $e_i$ in (19) is counted for at most $C_\beta n^3$ sites across the partition. A time flag in the indicated neighborhood costs at most $C_\beta n^3\delta$ per site. Small components cost in expectation at most $C_\beta n^3 qV$ sites by the component count. Thus
+\[
+ \frac1V\mathbb E_h\sum_B\sum_{i\in B\cap\mathcal H}(u_i-c_B)^2
+ \le C_\beta\left(R^2n^9q/\delta+n^3\delta+n^3 q+
+                        R^3 e^{-c n^\zeta}\right).
+\]
+The powers of $R$ in the first two terms are $-0.33$ and $-0.11$. Combining Cauchy--Schwarz with (18) bounds
+$V^{-1}\mathbb E_h|\langle f_{\mathcal H},u\rangle|$
+by the square root of this estimate plus $C(qR^3)^{-1/2}$. In (17) the diagonal terms added to the resolvent are nonnegative. We conclude that
+\[
+ (q/V)\langle D_f^2\rangle_h\le C_\beta R^{-1/40}.
+ \tag{20}
+\]
+
+
+\section{Zero-field comparison across scales}
+
+Under the hypotheses of (20) put
+$F(z)=(hV)^{-1}\log\langle e^{hzD_f}\rangle_h$, $F(0)=0$.
+The strip in Section~6.1 applies by cyclically splitting the field around the insertion, since the total field commutes with $H_0$. The transform is that of a real spectral measurement, and is even by rotation about the field axis. Thus $0\le F(x)\le |x|/2$ and $\Re F(x+iy)\le F(x)$. By (20), $F''(0)\le C_\beta R^{-1/40}$.
+
+For clarity we give the strip estimate. Fix $0<a<1/4$, $g(x)=F(x)-\Re F(x+ia)\ge0$. Then
+\[
+ F''=(2/a^2)\,k*k*g,\qquad
+ k(x)=\frac{\pi}{2a}\operatorname{sech}^2(\pi x/a).
+\]
+Indeed $u(x,y)=\Re F(x+iy)$ has at most linear growth on each closed inner strip, also for its first two derivatives. To see this on a vertical segment use Harnack and the interior derivative bounds on a slightly larger rectangle for $C(1+|x|)-u$, taking $x$ the center coordinate. Fourier transformation in the horizontal variable gives $\widehat u(\xi,y)=\cosh(y\xi)\widehat F(\xi)$ locally in frequency, by the harmonic equation and $u_y(x,0)=0$. The identity follows since $\widehat k=(a\xi/2)/\sinh(a\xi/2)$, by beta integration, and $(2/a^2)\widehat k^2(\cosh(a\xi)-1)=\xi^2$. The computation is on compact frequency sets, and both final sides are tempered. Since $|(\log k)'|\le 2\pi/a$, positivity now gives $0\le F''(x)\le e^{2\pi|x|/a}F''(0)$. Integrating twice shows $F(x)\le C_\beta$ on $|x|\le c_0\log R$ with $c_0$ sufficiently small.
+
+The two normalized density matrices satisfy $\gamma_0\le e^{hV}\gamma_h$ by commutation and the norm bound $V/2$. Taking the trace against $e^{hxD_f}\ge0$ and rotating axes yields, at zero field, for any common spin direction,
+\[
+ \log\langle e^{hxD_f}\rangle_0\le C_\beta hV
+ \quad (|x|\le c_0\log R),\qquad
+ \Pr_0\{|D_f|>C'_\beta V/\log R\}\le2e^{-hV}.
+ \tag{21}
+\]
+
+\paragraph{Refining the partition.} Start with the whole torus at $R_0=L$, refine at scales $R_{j+1}=R_j^{9/10}$, stopping just before going below a large fixed $r$. Divide each parent coordinate interval into nearly equal integer lengths at the new scale, giving sides between half and four times the scale. For the simultaneous measurement of one spin axis write $D(C)$ for its average in a cell. For a refinement $R=R_j$ to $R^{9/10}$ set
+\[
+ T_j=V^{-1}\sum_{B\ \mathrm{parent}}\sum_{C\subset B\ \mathrm{child}}
+                      |C|\,|D(C)-D(B)|.
+\]
+Choose arbitrary signs $\sigma_C$ and take $f$ on each child equal to half the difference of its sign and the site-weighted parent mean sign. The maximum of the corresponding $D_f$ is $VT_j/2$. The number of tests is at most $\exp(CV R^{-27/10})$, so (21) bounds $\Pr(T_j>2C'_\beta/\log R)$ by $2\exp(-cV R^{-5/2})$ for large $r$. The weighted square increments are no larger than $T_j$ and telescope to the increase in the weighted mean square. The sum of $1/\log R_j$ is at most $C/\log r$, while $VR_j^{-5/2}\ge L^{1/2}$ and there are $O(\log\log L)$ scales. On the final partition $\mathcal P$ we obtain for each axis
+\[
+ \frac1V\sum_{C\in\mathcal P}|C|\left\langle
+      \left(|C|^{-1}\sum_{i\in C}S_i^a\right)^2\right\rangle_0
+ \le \left\langle (V^{-1}\sum_i S_i^a)^2\right\rangle_0
+       + C_\beta/\log r +o_L(1).
+ \tag{22}
+\]
+All final side lengths lie in $[r/2,4r^{10/9}]$. No joint measurement of the three axes occurs.
+
+\section{Fixing the radius}
+
+The comparison (22) transfers a lower bound for box averages to the full torus. A maximizing state in one direction supplies such a bound for itself, but the symmetric periodic states might approach a mixture involving shorter magnetization vectors. To exclude this, we perturb the pressure by a negative square. A field $x$ then tests a candidate radius $y$ through $xy-y^2$. Two different radii would force different supporting lines at small and large $x$. The zero-free trace argument will force a single harmonic function to touch the pressure bound at both test values. Let $\mathcal E$ denote the equilibrium face for $H_0$ from Section~4. In any $\omega\in\mathcal E$, the length of $\omega((X_0,Y_0,Z_0))$ is at most $m$ by rotation and the pressure derivative. A maximizer of $\omega(Y_0)=m$ may be taken extreme. We will show that every extreme member has the same length.
+
+\subsection{Zero-sum insertions between replicas}
+
+For any fixed number of uncoupled copies of $H_0$, any equilibrium state of the combined model has equilibrium marginals by entropy subadditivity. In it, every product of two zero-sum local spin combinations on distinct copies has zero expectation. To prove the latter assertion, write the product as $O=(\sum v_i S_i^a)^{[1]}(\sum b_j S_j^d)^{[2]}$, with both coefficient sums zero. Sum its translates over the torus, retaining those whose support box lies inside one of a tiling by cubes of fixed large side $R$ (take $L$ a multiple of $R$). Divide the sum by a fixed constant depending on the coefficient one-norms to obtain $O'$. Under the product periodic Gibbs state $\gamma$, condition on all the measurements of the second axis in its own copy. The remaining observable equals a first-copy test in (21), since every translate has zero coefficient sum inside its cell, and the fixed constant ensures the sup bound. Thus $\log\operatorname{Tr}(\gamma e^{\pm c_0 h\log(R) O'})\le C_\beta hV$.
+
+For the restriction $\nu$ of a combined equilibrium state to this cube, $D(\nu\Vert\gamma)=o(V)$, by expanding the relative entropy and using the pressure identity of Section~4 with the vanishing relative boundary term. For self-adjoint $A$, the finite Gibbs inequality and Golden--Thompson give
+$\operatorname{Tr}(\nu A)\le D(\nu\Vert\gamma)+\log\operatorname{Tr}(\gamma e^A)$.
+Apply both signs above, divide by $c_0 hV\log R$ and let $L\to\infty$ before $R\to\infty$. The retained fraction tends to one. This proves the assertion without requiring product structure of equilibrium states.
+
+\subsection{A negative square and two real field values}
+
+For integer sides $B\ge2$, $W\ge2B$ write $\bar S_C^a$ for a cube average. Consider the local perturbation
+\[
+ A=-(\bar Y_B)^2-D_B\big((\bar X_W)^2+(\bar Z_W)^2\big),
+ \qquad s(x)=\max_{\omega\in\mathcal E}\{\omega(A)+x\omega(Y_0)\}.
+\]
+The cubes are anchored at the origin, and $A_L$ is the sum of translates. The constant $D_B$ will be independent of $W$. A half-turn about the $X$ axis fixes $A$ and reverses $Y$, so $s$ is even. It is $1/2$-Lipschitz by the spin norm. We prove that for any two positive reals $x_1,x_2$ there is a harmonic $v$ on $\Re z>0$ with
+\[
+ v(z)\le s(\Re z),\qquad v(x_i)=s(x_i)\quad(i=1,2).
+ \tag{23}
+\]
+
+First construct real one-site matrix products that generate the negative square after averaging. On a $B$-cube let $L_B$ be the internal nearest-neighbor graph Laplacian and $J_B$ the complete graph Laplacian. By connectivity take $c_B$ so $Q=c_B L_B-B^{-6}J_B\ge0$. On a $W$-cube put
+\[
+ Q'=D_B W^{-6}J_W-
+ \frac{c_B}{(W-B+1)^3}\sum_{B'\subset W}L_{B'},
+\]
+summing over all $B$-subcubes, extending by zero. On the orthogonal complement of constants the first term is $D_B/W^3$ times the identity, and the second has norm at most $96c_B B^3/W^3$ by the degree bound. Choose $D_B=1+96c_B B^3$. Both matrices annihilate constants. Factor each as a sum of real $vv^t$ with $\sum v_i=0$.
+
+Use generators $G_\alpha=i\sum v_jY_j$ for $Q$ and $\sum v_j X_j,\sum v_j Z_j$ for $Q'$, over all translates. Add a static term
+$T=-2c_B(B-1)B^2\sum_{\langle i,j\rangle}(X_iX_j+Y_iY_j+Z_iZ_j)$.
+Then
+\[
+ T+\sum_\alpha G_\alpha^2=A_L+C_{B,W}VI .
+ \tag{24}
+\]
+For the ordered off-diagonal $Y$ coefficients, the static negative edge term cancels the bond contribution in $-Q$, leaving $-B^{-6}$ per small cube. In the other axes the compensating term in $Q'$ cancels the static term, because each small cube belongs to $(W-B+1)^3$ large ones. The diagonal discrepancy is scalar since each site square is $I/4$. As $P_{ij}=2\mathbf S_i\cdot\mathbf S_j+I/2$, $H_0+tT$ is still a positive-rate exchange exponent up to a scalar for all small $t>0$ at fixed $B$.
+
+Take independent real Gaussians $\lambda_{l\alpha}$ of variance $2t/k$, and write $Y_{\rm tot}=\sum_iY_i$. Use a fixed order for the products and define
+\[
+ F_k(z)=\frac{e^{-tC_{B,W}V}}{\operatorname{Tr}e^{H_0}}
+ \operatorname{Tr}\prod_{l=1}^k\left[
+ e^{(H_0+tT)/k}\left(\prod_\alpha e^{\lambda_{l\alpha}G_\alpha}\right)
+                           e^{tzY_{\rm tot}/k}\right].
+\]
+All pulses are real determinant-one matrices sitewise in the $Z$ basis, including those generated by $iY$. By Section~6.1, $F_k$ never vanishes on $\Re z>0$ for any sample. Moreover $\overline{F_k(z)}=F_k(-\bar z)$ since the field matrix is imaginary.
+
+For $j$ copies with shared Gaussians, averaging each pulse gives
+$\exp((t/k)(\sum_l G_\alpha^{[l]})^2)$, where here $l$ indexes copies. At fixed $L,t$ the product limit as $k\to\infty$ is therefore
+\[
+ \mathbb E\prod_{l=1}^j F_k(z_l)\longrightarrow
+ \frac{\operatorname{Tr}\exp\{\sum_l(H_0^{[l]}+tA_L^{[l]}
+       +tz_lY_{\rm tot}^{[l]})+2t\sum_{\alpha,l<l'}G_\alpha^{[l]}G_\alpha^{[l']}\}}
+      {(\operatorname{Tr} e^{H_0})^j}.
+ \tag{25}
+\]
+This is uniform on compact sets by the finite matrix expansion of each averaged step to order $1/k$ with $O(k^{-2})$ remainder. For $G=iD$ with $D$ a sum of $Y$ spins, the cross term uses $-D^{[l]}D^{[l']}$. All cross terms are self-adjoint. For real arguments the log of the right side divided by $tV$, in the order $L\to\infty$ then $t\downarrow0$, tends to $\sum_l s(z_l)$ by Section~4 and Section~8.1. The upper bound uses the marginal equilibrium states and the lower bound takes products of maximizing states, which are equilibrium by entropy additivity. Convergence is locally uniform on the real arguments by the uniform Lipschitz bound. For complex arguments the modulus is bounded by the value at their real parts, using $|\operatorname{Tr}e^{H+iD}|\le\operatorname{Tr}e^H$ for Hermitian $H,D$ (product formula and Schatten Hölder).
+
+\paragraph{Selection of a harmonic function.} Consequently, along a diagonal choice with $t\downarrow0$, $L,k$ sufficiently large in that order and $T_*=tV\to\infty$, $\mathbb E|F_k(z)|^2\le\exp(T_*(2s(\Re z)+o(1)))$ on compact subsets, using the arguments $(z,-\bar z)$. For $U=|F_k(x_1)F_k(x_2)|^2$, the logs of $\mathbb EU$ and $\mathbb E U^2$ divided by $T_*$ tend respectively to $2(s(x_1)+s(x_2))$ and twice that value, using four and eight copies. These estimates choose $k$ last at fixed $t,L$, so even exponentially small absolute errors in (25) can be required.
+
+By the elementary second-moment inequality, $U\ge\mathbb EU/2$ has probability at least $\exp(-o(T_*))/4$. For each compact $K$ in the half-plane and fixed $\epsilon>0$, the probability that $T_*^{-1}\log|F_k|>s(\Re z)+\epsilon$ anywhere on $K$ is at most $C_K e^{-c\epsilon T_*}$. Cover $K$ by finitely many disks with oscillation of $s(\Re z)$ below $\epsilon/4$ on their doubled disks, and bound each supremum of $|F_k|^2$ by a fixed multiple of its integral on the doubled disk using submean, then Markov's inequality. Thus one can select samples on expanding compact sets with $\epsilon\to0$ satisfying both tests. The two values of the harmonic logarithms attain their separate upper bounds in the limit because their sum attains its bound. Local upper bounds and a lower bound at one interior point imply subsequential harmonic compactness by Harnack applied to a constant minus the logarithm on each bounded connected subdomain. This proves (23).
+
+\subsection{One radius and the ranked limit}
+
+If $m=0$ the upper bound of Section~4 already proves (1). Otherwise suppose an extreme equilibrium state has radius $m'<m$. Rotate it and an extreme maximizing state to have vectors $(0,m',0)$ and $(0,m,0)$. As $B\to\infty$, choose $W(B)\ge2B$ so the transverse mean squares times $D_B$ are at most $1/B$ in both states by the mean-square fact of Section~4. For the resulting functions $s_B$ we have
+\[
+ \liminf_B s_B(x)\ge\max(xm-m^2,xm'-(m')^2),\qquad
+ s_B(x)\le\max_{|y|\le m}(xy-y^2).
+\]
+The latter follows by discarding the other two negative squares and using positivity of variance. It equals $xm-m^2$ for $x>1$. In (23) take $x_1=2$, $x_2=m/2$. The harmonic functions are bounded above by $\Re z/2$ and have a finite limit at 2, so extract a locally convergent subsequence. On $\Re z>1$ its limit lies below the harmonic function $m\Re z-m^2$ and touches it at 2. The maximum principle and unique continuation make it that function throughout $\Re z>0$. At $x=m/2$ the other lower bound exceeds this value by $(m-m')(m/2+m')>0$. Hence all extreme equilibrium radii equal $m$.
+
+For any fixed rectangle $C$, positivity of variance in every extreme equilibrium state gives $\sum_a\omega((\bar S_C^a)^2)\ge m^2$. The inequality passes to the whole face by affinity and continuity. On any locally convergent subsequence of periodic Gibbs states it applies to the local limit. At fixed stopping scale $r$ in (22) only finitely many shapes occur, so the weighted cell average of the three squares has lower limit at least $m^2$. Send $r$ to infinity in (22). Rotation invariance and cycle coloring give
+\[
+ \liminf_L \frac34\mathbb E\sum_i X_{L,i}^2
+ =\liminf_L \sum_a\left\langle(V^{-1}\sum_i S_i^a)^2\right\rangle_0
+ \ge m^2.
+\]
+This is precisely the remaining direction of (9) with $\rho=2m$, and proves (1). Neither the sparse estimates nor the rectangular comparisons require even side lengths.
+
+
+\section{The drift under uniform split--merge}
+
+Choose two points independently by mass on a unit partition. Different parts merge at multiplier 1. Two points on the same part split it at a uniform fraction at multiplier $\theta$. A common rescaling makes these rates acceptance probabilities. Under this kernel $\PD(\theta)$ is reversible. Indeed, on $n$ letters choose a uniform distinct pair, multiply by its transposition, accepting splits with probability $\theta/\max(1,\theta)$ and merges with probability $1/\max(1,\theta)$. Detailed balance for $\theta^{c}$ holds edge by edge. Given a cycle of size $j\ge2$, the oriented distance is uniform on $1,\ldots,j-1$. Pass to the limit by the Ewens construction in Section~2. For the two sampled letters the probability of hitting ranks beyond $k$ tends to zero as $k\to\infty$ by the mass-one limit, and on each positive limiting part the discrete split converges to a uniform fraction. Thus the joint stationary one-step law remains symmetric. This is also the parameter ratio of~\cite[Sections 7.4 and 8.4]{guw} and~\cite{mw}.
+
+There is a direct test of the reciprocal formula which applies for every real $\theta>0$, $\theta\ne1$. Put $p_j=\sum x_i^j$. Before common rate scaling the drift of $p_2$ is
+\[
+ 2(p_2^2-p_4)-(\theta/3)p_4.
+\]
+A split of mass $x$ loses $2x^2\int_0^1 t(1-t)\,dt=x^2/3$ on average. Merging $x,y$ adds $2xy$. Under $\PD(a)$ the means of $p_4$ and $p_2^2-p_4$ are respectively $6/D$ and $a/D$, $D=(a+1)(a+2)(a+3)$, by the four-label Ewens probabilities of one cycle and of a prescribed pair of disjoint 2-cycles. These probabilities follow by deleting the other letters in the insertion recursion in Section~1. Hence the mean drift is $2(a-\theta)/D$. It vanishes in the PD family exactly at $a=\theta$.
+
+In particular, with split multiplier $\theta$ and merge multiplier one,
+\[
+ \mathbb E_{\PD(1/\theta)}[\text{drift of }p_2]
+ =\frac{2(1/\theta-\theta)}{(1+1/\theta)(2+1/\theta)(3+1/\theta)}\ne0
+ \qquad (\theta\ne1).
+\]
+This calculation concerns the uniform-point dynamics. Equation (1) is a static limit, proved by local changes of the clock word. A dynamical scaling limit for spatial updates would require a specified dynamics and further estimates.
+
+\section{An obstruction for switch circuits}
+The contraction in Section 5.1 sends $(x+t)(t+y)$ to $x+y$ while a closed wire contributes the coefficient of $t$ in $2t$. Scaling every contraction changes the open paths as well. The following obstruction concerns the inequality itself. It differs from the nonmonotonicity in the loop weight studied by Shmalo~\cite{pins}.
+
+For a permutation of wires with fixed pins $A$, let $\Pr_A$ weight the independent switch law by $\theta^{c_A}$, where $c_A$ counts cycles avoiding $A$. Take disjoint $E,T$, with $P=E\cup T$ and $|T|=2$. Denote by $\sigma_P$ the next-pin map and set $r_T=\mathbb E_P|\sigma_P(T)\cap T|/2$. Write $T\perp E$ for the event that no cycle meets both sets.
+
+\begin{proposition}
+At weight five, a circuit on five wires violates $\Pr_E(T\perp E)\le(5r_T)^2$. For every $\theta>4$, the ratio $\Pr_E(T\perp E)/r_T^2$ is unbounded over finite circuits of independent Bernoulli transpositions and deterministic wirings.
+\end{proposition}
+\begin{proof}
+Label the wires $0,1,2,3,4$, take $T=\{0,1\}$, $E=\{2,3\}$, and switch wire 4 with wires $3,1,2,0$ in that chronological order, independently with probability $1/11$. Apply the final permutation with list of images $(2,3,1,0,4)$. Grouping the sixteen outcomes by $k=|\sigma_P(T)\cap T|$, the number $j$ of active switches and the two avoiding-cycle counts gives
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$k$ & $j$ & $c_P$ & $c_E$ & Multiplicity\\
+\midrule
+0&0&1&1&1\\
+0&1&0&0&4\\
+0&2&0&0&2\\
+1&2&0&0&2\\
+1&2&0&1&2\\
+1&3&0&1&4\\
+2&4&0&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+After dropping $11^{-4}$ the weight of an outcome is $10^{4-j}5^{c_A}$. Thus $Z_P=54641$, $Z_E=55625$, and the $P$-weighted sum of $k$ is 442. Only $k=2$ gives avoidance. Consequently
+\[
+ \Pr_E(T\perp E)=\frac{25}{55625}>
+ \left(\frac{5\cdot221}{54641}\right)^2=(5r_T)^2.
+\]
+
+Use $h+1$ pairs of through wires $A_0,\ldots,A_h$ and $h$ private wires. At stage $j=1,\ldots,h$, switch the private wire of this stage with the four members of $A_{j-1},A_j$ in the preceding alternating order, each time with probability $p$. Use no intermediate output permutation. At the end exchange the output pairs $A_h$ and $A_0$ memberwise. Pin every through wire at the seam, with $T=A_0$ and $E=\bigcup_{j\ge1}A_j$.
+
+Close each private wire onto its own input. A path passing to a different stage strictly increases its stage index until it meets a through pin. Thus each stage contributes an avoiding loop precisely when no switch fires. Eliminating the private wire cycles the touched through wires and fixes the others. Under $\Pr_P$ the stages are independent with normalizer $z=1+(\theta-1)(1-p)^4$ per stage. For one input of $A_{j-1}$ to reach $A_j$ its switch and at least one of two opposite switches must fire. Both inputs advance exactly when all four switches fire, by alternation. An input missing one advance cannot reach $A_h$. Hence
+\[
+ r_T\le(2p^2/z)^h,\qquad \Pr_P(\sigma_P(T)=T)=(p^4/z)^h.
+\]
+Since $0\le c_E-c_P\le2$, for $\theta>4$ we have
+$\Pr_E(T\perp E)/r_T^2\ge\theta^{-2}(z/4)^h$.
+Fix $p>0$ small enough that $z>4$ and send $h$ to infinity.
+\end{proof}
+The argument leaves the corresponding inequality at weights three and four open. It imposes no obstruction on an estimate that uses the geometry of the homogeneous cubic lattice.
+
+\section*{Scope of the finite checks}
+The companion program enumerates Ewens permutations through seven labels. It checks the change of measure and the orientation of incoming pieces on a four-site word with one spectator, and compares traces and permutation sums on small color spaces. Further tests cover all minors and stopped kernels for a four-wire word, the table above and a two-stage circuit. These enumerations use integer or rational arithmetic. The Fourier diagonalization, the replica identity for sample matrices and the Laplacian cancellations at $B=2$, $W=4$, $L=9$ use floating-point arithmetic. The spatial estimates, pressure arguments and convergence in law are analytic. The program supplies no formal verification of those arguments.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bfu} J. E. Björnberg, J. Fröhlich and D. Ueltschi.
+\href{https://doi.org/10.1007/s00220-019-03634-x}{Quantum spins and random loops on the complete graph}.
+\emph{Commun. Math. Phys.} \textbf{375} (2020), no.~3, 1629--1663.
+\bibitem{bbl} J. Borcea, P. Brändén and T. M. Liggett.
+\href{https://doi.org/10.1090/S0894-0347-08-00618-8}{Negative dependence and the geometry of polynomials}.
+\emph{J. Amer. Math. Soc.} \textbf{22} (2009), no.~2, 521--567.
+\bibitem{chen} J. Chen.
+\href{https://doi.org/10.5281/zenodo.25651198}{Spatial distribution and contacts of macroscopic cycles in the Heisenberg ferromagnet}.
+Preprint, 2026.
+\bibitem{guw} C. Goldschmidt, D. Ueltschi and P. Windridge.
+\href{https://doi.org/10.1090/conm/552/10917}{Quantum Heisenberg models and their probabilistic representations}.
+In \emph{Entropy and the Quantum II}, Contemp. Math. \textbf{552} (2011), 177--224.
+\bibitem{mw} E. Mayer-Wolf, O. Zeitouni and M. P. W. Zerner.
+\href{https://doi.org/10.1214/EJP.v7-107}{Asymptotics of certain coagulation-fragmentation processes and invariant Poisson-Dirichlet measures}.
+\emph{Electron. J. Probab.} \textbf{7} (2002), 1--25.
+\bibitem{unweighted} K. Misaki.
+\href{https://hexagonmath.org/2612.08653}{Poisson--Dirichlet cycles and coupled Brownian winding in three-dimensional random interchange}.
+Preprint, 2026.
+\bibitem{misaki} K. Misaki.
+\href{https://hexagonmath.org/2612.09605}{The simple-cubic spin-1/2 Heisenberg ferromagnet: From Bloch's law to Dyson's two-magnon scattering factor in the static spin stiffness}.
+Preprint, 2026.
+\bibitem{spont} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026}{Spontaneous magnetization in the quantum Heisenberg ferromagnet}.
+Preprint, 2026.
+\bibitem{sphere} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-spherical-magnetization-law-for-the-three-dimensional-quantum-Heisenberg-ferromagnet-October-5-2026}{The spherical magnetization law for the three-dimensional quantum Heisenberg ferromagnet}.
+Preprint, 2026.
+\bibitem{pins} Y. Shmalo.
+\href{https://doi.org/10.5281/zenodo.25640352}{Non-monotonicity in the loop weight for the interchange process with pinned vertices}.
+Preprint, 2026.
+\bibitem{toth} B. Tóth.
+\href{https://doi.org/10.1007/BF00739568}{Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet}.
+\emph{Lett. Math. Phys.} \textbf{28} (1993), no.~1, 75--84.
+\bibitem{wen} W. Wen.
+\href{https://doi.org/10.5281/zenodo.25471995}{Infinite cycles, the Poisson--Dirichlet limit and split--merge rates for random interchange on lattices}.
+Preprint in Chinese, 2026.
+\end{thebibliography}
+\end{document}

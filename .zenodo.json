@@ -1,0 +1,26 @@
+{
+  "title": "The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For the three-dimensional Tóth quantum interchange process with cycle weight 2 on periodic cubes at sufficiently large fixed exchange time β, the ranked cycle lengths divided by the volume converge in law to 2m PD(2), where m is the right zero-field derivative of the spin pressure. We prove the limit by locally permuting marked sites, without assuming uniqueness of a split–merge invariant law. At positive mass the normalized second moment is 1/3, excluding the value 2/3 for PD(1/2). For the SU(N) model at integer weight N ≥ 2, the left pressure slope a₋ for one color gives the sharp bound limsup (as L → ∞) E ∑ᵢ X(L,i)² ≤ (1 − Na₋)²/(N + 1). Attainment as a limit is equivalent to the ranked law (1 − Na₋) PD(N). For every real weight θ > 0, spatial control of all cyclic arcs implies a mixture of scaled PD(θ) laws. The law PD(1/θ) has nonzero quadratic drift under uniform split–merge for θ ≠ 1. A five-wire example and its repetitions obstruct a general next-pin estimate for θ > 4. Strict positivity of the pressure scales is a separate question.",
+  "keywords": [
+    "Poisson–Dirichlet distribution",
+    "random interchange",
+    "Heisenberg ferromagnet",
+    "Ewens sampling formula",
+    "macroscopic cycles",
+    "SU(N)"
+  ]
+}
