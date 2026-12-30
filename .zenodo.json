@@ -2,8 +2,8 @@
   "title": "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-30",
-  "version": "1.2.1",
+  "publication_date": "2026-12-29",
+  "version": "1.2.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We study rate-one nearest-neighbor interchange from the identity on three-dimensional periodic cubes, with weight N per final cycle. For the Tóth model at sufficiently large fixed exchange time β, the ranked volume fractions X_L converge to 2m times a PD(2) partition, where the spontaneous magnetization satisfies 1 − β^(−9/10) ≤ 2m ≤ 1 − exp(−12β). For each integer N ≥ 3 and 0 < ε < 1, at fixed β ≥ β₀(N, ε) we prove long-range order. Every subsequential rank limit is MP, where P has law PD(N) independently of M and 1 − ε ≤ M ≤ ρ = 1 − Na₋ almost surely. Here a₋ is the left pressure derivative for a field counting one color. The ranks divided by their Euclidean norm converge along the full sequence to P divided by its Euclidean norm. Whether M = ρ almost surely remains open for N ≥ 3. We characterize this equality by the one-site spectra of equilibrium components of periodic limits. The proof uses a local change of clocks to reconnect cut pieces by an independent Ewens permutation. A positive Fourier kernel turns spin estimates into a lower bound on visits of macroscopic arcs to a box.",
+  "description": "We study rate-one nearest-neighbor interchange from the identity on three-dimensional periodic cubes with weight N per final cycle. For the Tóth model at sufficiently large fixed time β, the ranked volume fractions converge to 2m times a PD(2) partition through all integer side lengths. Here m is the spontaneous magnetization and 1 − 2m is of order β^(−3/2) as β tends to infinity. For each integer N ≥ 3 and 0 < ε < 1, at fixed β ≥ β₀(N, ε) we prove long-range order. For any deterministic rectangular box with all side lengths tending to infinity, record the fractions of the torus and of the box in the same global cycle order. Every joint limit has the form (MP, SP), where P has law PD(N) independently of (M, S), and E[S given M] = M. Both masses lie between 1 − ε and ρ = 1 − Na₋, where a₋ is the left pressure derivative for a field counting one color. The vectors divided by their Euclidean norms converge jointly to the same normalized partition. We characterize saturation M = ρ by the one-site spectra of equilibrium components of periodic limits. Saturation at fixed β remains open for N ≥ 3. For higher colors we also determine the power of the box width in the negative logarithm of the probability of a small measured matrix average. A local change of clocks reconnects cut pieces by an independent Ewens permutation, and a positive Fourier kernel controls visits of cyclic arcs.",
   "keywords": [
     "Poisson–Dirichlet distribution",
     "random interchange",

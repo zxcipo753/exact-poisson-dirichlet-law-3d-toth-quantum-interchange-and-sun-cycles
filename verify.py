@@ -154,27 +154,73 @@ def check_surgery():
                 # The set of inverse rewires is the same subgroup.
                 R = sum(early[compose(g, t)] for t in rewires) / p / factorial(k)
                 lhs[pi] += p * theta**len(orig) * R
-                sigma, lengths = [], [0] * k
+                sigma, incoming = [], [None] * k
                 for i in marks:
-                    y, distance = pi[i], 1
+                    y, segment = pi[i], []
                     while y >= k:
-                        y, distance = pi[y], distance + 1
+                        segment.append(y)
+                        y = pi[y]
                     sigma.append(y)
-                    lengths[y] = distance
-                untouched = [len(c) for c in orig if min(c) >= k]
+                    incoming[y] = tuple(segment + [y])
+                untouched = [c for c in orig if min(c) >= k]
                 total = F(0)
                 for t in rewires:
                     new = compose(pi, t + (4,))
                     pieces = cycles(compose(sigma, t[:k]))
-                    outcome = [sum(lengths[x] for x in c) for c in pieces]
-                    assert sorted(outcome + untouched) == sorted(map(len, cycles(new)))
+                    # Check the actual sets, hence their weights for every observation box.
+                    outcome = [tuple(y for x in c for y in incoming[x]) for c in pieces]
+                    assert sorted(map(sorted, outcome + untouched)) == sorted(map(sorted, cycles(new)))
                     delta = len(cycles(new)) - len(orig)
                     assert delta == len(pieces) - K
                     total += theta**delta
                     rhs[new] += p * theta**len(orig) * theta**delta / factorial(k)
                 assert total == rising(theta, k) * theta**(-K)
             assert lhs == rhs
-    print("PASS  local likelihood, effect on every outcome, and incoming pieces")
+    print("PASS  local likelihood, incoming pieces and full reconnected site sets")
+
+
+def check_field_commutators():
+    def comm(a, b):
+        return a @ b - b @ a
+
+    for n in range(2, 7):
+        eye = np.eye(n, dtype=np.int64)
+        p = np.eye(n*n, dtype=np.int64)[np.arange(n*n).reshape(n, n).T.ravel()]
+        f = np.outer(eye[0], eye[1])
+        x, y = np.kron(f, eye), np.kron(eye, f)
+        i, j = x @ x.T, x.T @ x
+        u, v = y @ y.T, y.T @ y
+        assert not comm(p, x+y).any()
+        assert np.array_equal(comm(j+v, x), -x)
+        assert np.array_equal(comm(comm(j+v, x), x.T), j-i)
+        diagonal = comm(comm(p, x), x.T)
+        assert np.array_equal(diagonal, p @ i + j @ p - i @ v - j @ u)
+        assert np.array_equal(comm(comm(p, y), y.T), p @ diagonal @ p)
+        assert np.array_equal(comm(comm(p, x), y.T), -p @ diagonal @ p)
+    print("PASS  integer field and bond double commutators for 2 through 6 colors")
+
+
+def check_slow_rotations():
+    # Exact frequency separation and a numerical test on every matrix unit.
+    for n in range(2, 7):
+        k = 3
+        r = k*n*n + 1
+        frequencies = set()
+        for i, j, a, b in product(range(n), repeat=4):
+            m = i-j+n*(a-b)
+            assert (m == 0) == (i == j and a == b)
+            assert abs(m) <= n*n-1
+            frequencies.add(m)
+        for m in frequencies - {0}:
+            assert len({m*p % r for p in range(1, k+1)}) == k
+        grid = np.arange(n)
+        fourier = np.exp(2j*np.pi*np.outer(grid, grid)/n)/np.sqrt(n)
+        phase = np.exp(2j*np.pi*np.outer(np.arange(r), grid)/r)
+        rotations = phase[:, :, None]*fourier[None, :, :]*(phase**n)[:, None, :]
+        mean = np.einsum("sia,sjb->ijab", rotations.conj(), rotations)/r
+        eye = np.eye(n)
+        assert np.max(abs(mean-np.einsum("ij,ab->ijab", eye, eye)/n)) < 1.e-12
+    print("PASS  integer twist frequencies and averaged matrix units through six colors")
 
 
 def check_color_and_fourier():
@@ -798,6 +844,8 @@ if __name__ == "__main__":
     check_signs()
     check_ewens()
     check_surgery()
+    check_field_commutators()
+    check_slow_rotations()
     check_color_and_fourier()
     check_exposure()
     check_replica()

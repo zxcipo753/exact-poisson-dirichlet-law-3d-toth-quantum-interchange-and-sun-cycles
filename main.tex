@@ -39,25 +39,25 @@ and the normalized $\PD(N)$ shape for $\SU(N)$}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 
 \begin{abstract}
-We weight each final cycle of rate-one nearest-neighbor interchange from the identity on
-three-dimensional periodic cubes by $N$.
-At sufficiently large fixed exchange time $\beta$, the ranked volume fractions $X_L$ in the T\'oth
-model converge to $2m\,\PD(2)$, where the spontaneous magnetization satisfies
-$1-\beta^{-9/10}\le2m\le1-e^{-12\beta}$.
+For rate-one nearest-neighbor interchange from the identity on three-dimensional periodic cubes,
+weighted by two per final cycle, the ranked volume fractions converge to $2m\,\PD(2)$ at every
+sufficiently large fixed time $\beta$, as the side $L$ tends to infinity through all integers.
+Here $m$ is the spontaneous magnetization and $1-2m\asymp\beta^{-3/2}$ as $\beta\to\infty$.
 
-For each integer $N\ge3$ and $0<\epsilon<1$, at fixed $\beta\ge\beta_0(N,\epsilon)$ we prove
-long-range order.
-Every rank limit is $MP$, where $P\sim\PD(N)$ is independent of $M$ and $1-\epsilon\le
-M\le\rho=1-Na_-$.
-Here $a_-$ is the left pressure derivative for a field counting one color.
-Thus $X_L/\|X_L\|_2$ converges along the full sequence to $P/\|P\|_2$.
-Whether $M=\rho$ almost surely remains open.
-We give an equivalent condition on the one-site spectra of equilibrium components of periodic limits.
+For each integer cycle weight $N\ge3$ and $0<\epsilon<1$, at fixed $\beta\ge\beta_0(N,\epsilon)$
+we prove long-range order and convergence of the ranks divided by their Euclidean norm to
+$P/\|P\|_2$, $P\sim\PD(N)$.
+In every joint limit the torus and any deterministic box whose side lengths tend to infinity
+have cycle fractions
+$MP$ and $SP$ in the same order, with $P$ independent of $(M,S)$ and $\E[S\mid M]=M$.
+Both masses lie in $[1-\epsilon,\rho]$, where $\rho=1-Na_-$ and $a_-$ is the left pressure
+derivative for a field counting one color.
+We characterize $M=\rho$ by the one-site spectra of equilibrium components of periodic limits.
+Whether this saturation holds remains open.
 
 Fair signs on $2^{-i}$ reproduce both the uniform spin projection and the pair moment of $\PD(2)$.
-To identify the ranks, we use a local change of clocks that resamples cut pieces by an independent
-Ewens permutation.
-A positive Fourier kernel turns spin estimates into the required visits of long arcs to a box.
+To identify the ranks we reconnect pieces cut in one box by an independent Ewens permutation.
+A positive Fourier kernel turns spin estimates into control of the visits of cyclic arcs.
 \end{abstract}
 
 \section*{Introduction}
@@ -118,8 +118,9 @@ $L\to\infty$ through all integer side lengths,
 \end{equation}
 Here $P_e$ swaps two tensor factors and the $S^a$ are half the Pauli matrices. Moreover,
 \[
-  0<1-\beta^{-9/10}\le 2m\le 1-e^{-12\beta}<1 .
+  0<1-C\beta^{-3/2}\le 2m\le 1-c\beta^{-3/2}<1
 \]
+for absolute constants $C\ge c>0$.
 \end{theorem}
 Two independent samples from the normalized limiting mass fall in the same part with probability
 $1/3$, compared with $2/3$ for $\PD(1/2)$.
@@ -135,8 +136,9 @@ weight $N\ge2$, a rank limit $X$ of deterministic total mass $\rho>0$ satisfies
 \begin{equation}\label{eq:masspair}
  \E\sum_i X_i^2\le \rho^2/(N+1).
 \end{equation}
-For $N\ge3$ even the conditional law of $X/\sum_i X_i$ given positive mass cannot be $\PD(1/N)$ when
-that event has positive probability.
+For $N\ge3$ allow the mass $M=\sum_i X_i$ to be random.
+If $\Pr(M>0)>0$ and the conditional law of $X/M$ given $M>0$ is $\PD(a)$, then $a\ge N$.
+Equality is attainable. No independence of shape and mass is assumed.
 
 In the homogeneous nearest-neighbor model on periodic cubes at fixed $\beta>0$, let $Q_1$ count sites
 of color one in $(\mathbb C^N)^{\otimes V}$, and set
@@ -144,7 +146,8 @@ of color one in $(\mathbb C^N)^{\otimes V}$, and set
  a_-=\left.\partial_{h-}\right|_{h=0}\lim_{L\to\infty}
  V^{-1}\log\Tr\exp\!\left(\beta\sum_e P_e+hQ_1\right),\qquad \rho_N=1-Na_- .
 \]
-Then $\limsup_L\E\sum_i X_{L,i}^2\le\rho_N^2/(N+1)$.
+Then $0\le\rho_N\le1-e^{-6\beta}$ and
+$\limsup_L\E\sum_i X_{L,i}^2\le\rho_N^2/(N+1)$.
 Convergence of the second moment to this upper bound is equivalent to $X_L\Rightarrow\rho_N\,\PD(N)$.
 \end{theorem}
 For two colors $\rho_2=2m$.
@@ -165,7 +168,7 @@ Fix an integer $N\ge3$ and $0<\epsilon<1$.
 For cycle weight $\theta=N$ on the same tori there is a finite $\beta_0(N,\epsilon)$ such that at each
 fixed $\beta\ge\beta_0(N,\epsilon)$, writing $\rho=\rho_N$, we have
 \[
- 1-\epsilon\le\rho\le1,\qquad
+ 1-\epsilon\le\rho<1,\qquad
  \frac{(1-\epsilon)^2}{N+1}\le\liminf_L\E\|X_L\|_2^2
  \le\limsup_L\E\|X_L\|_2^2\le\frac{\rho^2}{N+1}.
 \]
@@ -179,6 +182,18 @@ Consequently, along all integer sides tending to infinity,
            X_L/\|X_L\|_2\ \Longrightarrow\ P/\|P\|_2
            \qquad\text{in }\ell^2 .
 \]
+
+Let $B$ be any deterministic rectangular box with all side lengths tending to infinity.
+In the order of the global cycles $C_i$ (breaking ties by a fixed rule), put
+$Y_{L,i}=|C_i\cap B|/|B|$.
+The pairs $(X_L,Y_L)$ are tight in $\ell^2\times\ell^2$ and every joint limit has the form
+\begin{equation}\label{eq:joint}
+ (X,Y)=(MP,SP),\qquad 1-\epsilon\le S\le\rho,\qquad \E[S\mid M]=M .
+\end{equation}
+Here $P$ is independent of $(M,S)$. In particular $\E[Y\mid X]=X$, and the two
+normalized vectors converge jointly to the same random vector.
+The assertion holds simultaneously for any fixed finite list of such boxes, with $P$
+independent of the entire vector of masses.
 \end{theorem}
 
 At finite volume $\sum_iX_{L,i}=1$.
@@ -189,6 +204,17 @@ $\beta$.
 The threshold depends on $\epsilon$.
 Proposition~\ref{prop:gap} characterizes saturation by the radii of the equilibrium components seen by
 periodic limits.
+For all fixed integers $N\ge2$ we obtain the one-sided estimate
+\begin{equation}\label{eq:thermal}
+ \liminf_{\beta\to\infty}\beta^{3/2}(1-\rho_N)
+ \ \ge\ \frac{N\zeta(3/2)}{(4\pi)^{3/2}} .
+\end{equation}
+For $N=2$ the sharper magnetization asymptotics in~\cite[Theorem 1.1]{bloch}
+and~\cite[Theorem 2.5]{misaki} give equality in the limit. In the spin normalization
+of~\cite{bloch}, $P_{xy}=2\mathbf S_x\cdot\mathbf S_y+I/2$ gives inverse temperature
+$2\beta$ at unit coupling. We give direct bounds here to keep the ranked law independent
+of those results.
+For $N\ge3$ the estimate concerns the pressure ceiling itself.
 
 \paragraph{Proof and antecedents.}
 Sections~\ref{sec:reroute}--\ref{sec:pairs} prove Theorems~\ref{th:arc} and~\ref{th:color}.
@@ -198,6 +224,8 @@ Misaki~\cite{unweighted} treats the unweighted ranks and winding.
 Klippel~\cite[Theorem 1.4 and Section 5.3]{klippel} reconnects nearby marks and compares second
 moments for the unweighted law.
 Here the old marks acquire a factor $\theta^{-K}$ for $K$ touched cycles.
+We keep track of both the volume and the box mass of each cut piece.
+The same reconnection then gives a common partition independent of the two surviving masses.
 A field of order $V^{-1}$ recovers the nonconstant arc modes at bounded cost.
 
 Sections~\ref{sec:pins}--\ref{sec:radius} prove Theorem~\ref{th:two} by attaining the pair bound.
@@ -235,7 +263,10 @@ We prove the needed estimates by measuring a surface, realizing currents by latt
 recovering directions from two-color compressions.
 In Section~\ref{sec:rank} a diagonal insertion cancels the unknown ratio of the lengths of two aligned
 averages.
-Section~\ref{sec:face} isolates the remaining mass question.
+Section~\ref{sec:face} isolates the remaining mass question. Slowly varying rotations
+show why block pressure slopes cannot be read off from fixed-strength perturbations.
+They also give the matching power of the box width for the cost of a short measured
+average in \eqref{eq:lengthcost}.
 
 Appendices~\ref{sec:drift} and~\ref{sec:obstructions} treat uniform split--merge and two obstructions
 to extending the qubit proof.
@@ -312,7 +343,7 @@ In practice one can use cubes of side $r$.
 
 Resampling uses only the following lower bound.
 For each $\eta>0$ there is a deterministic $a(\eta)>0$ such that
-\begin{equation}\tag{4a}\label{visit}
+\begin{equation}\label{visit}
  \limsup_{r\to\infty}\limsup_{L\to\infty}
  \Pr\bigl(\exists C,\ I\subseteq C\text{ a cyclic arc},\
      |I|\ge\eta V,\ \mu_B(I)\le a(\eta)\bigr)=0 .
@@ -592,29 +623,45 @@ Expand and use exchangeability and $N\E Y_1^2+N(N-1)\E Y_1Y_2=1$.
 For $M=\rho>0$ take $t=(1-\rho)/N$.
 With $p=\E p_2(X/\rho)$, coloring gives $\E Y_1^2=(1+(N-1)p)/N^2$ and $\E Y_1Y_2=(1-p)/N^2$.
 The lemma yields \eqref{eq:masspair}.
-On each fixed connected graph the prior approaches uniform at large time by finite irreducibility and
-symmetry.
+On a fixed graph whose positive-rate edges connect all vertices, the prior approaches uniform
+at large time by finite irreducibility and symmetry.
 A diagonal sequence gives equality at $\rho=1$ by Lemma~\ref{lem:ewens}.
 
-Suppose $N\ge3$. Let $A=(Z_1+Z_2-2/N)/(1-2/N)$. For $0<\epsilon<1/4$, \eqref{eq:grid} gives
+Now let $N\ge3$ and set $B=Z_1+Z_2-2/N$, $D=Z_1-Z_2$.
+The other colors determine $B$. On $B>0$, conditional on those colors and the radius
+in \eqref{eq:grid}, $D/B$ is uniform on a centered interval, possibly a point.
+Consequently
 \[
- \Pr(A>0,\ |D/A-1|\le\epsilon)\le \epsilon/(1-\epsilon).
+ \Pr(B>0,\ 0<D/B<1/2)\ge\Pr(B>0,\ 1/2<D/B<1).
 \]
-In fact $A$ is fixed given the other counts, and a uniform interval reaching $(1-\epsilon)A$ has
-density at most $1/(2(1-\epsilon)A)$.
-Suppose the normalized ranks given $M>0$ have law $\PD(a)$.
-By Lemma~\ref{lem:ewens} their color fractions are $\mathrm{Dirichlet}(a/N,\ldots,a/N)$.
-If color 1 takes at least $1-c_N\epsilon$ of this mass, the displayed event holds for sufficiently
-small fixed $c_N>0$, since $M$ cancels.
-Its probability is at least a positive constant times $\Pr(M>0)\epsilon^{a(N-1)/N}$ by the beta
-density.
-This contradicts the upper bound for $a=1/N$, even allowing dependence between shape and mass.
+Suppose that, given $M>0$, the shape has law $\PD(a)$.
+In this conditional law the color shares $Y_i$ of the normalized parts are Dirichlet
+with common parameter $\alpha=a/N$ by Lemma~\ref{lem:ewens}.
+Set $T=Y_1+Y_2$. The event $B>0$ requires $M>0$ and then means $T>2/N$.
+Dividing out the mass gives
+\[
+ \frac{D}{B}=\frac{T}{T-2/N}\left(2\frac{Y_1}{T}-1\right).
+\]
+The Dirichlet density gives $Y_1/T\sim\mathrm{Beta}(\alpha,\alpha)$ independently of $T$.
+If $\alpha<1$, at each $T>2/N$ the displayed ratio has strictly increasing density on $(0,1)$,
+proportional there to $(1-(1-2/(NT))^2 x^2)^{\alpha-1}$ at $x$.
+Since $T>2/N$ has positive probability, integration strictly reverses the preceding inequality.
+The uniform-permutation limit above attains $a=N$.
 \end{proof}
 
 \subsection{Pressure and support}\label{sec:thermo}
 For the homogeneous periodic model use $p(h)$ for the limiting pressure of Theorem~\ref{th:color},
 $p_L$ for its finite-volume version, $a_-=p'(0-)$ and $\rho=1-Na_-$.
 Convexity and symmetry give $0\le a_-\le1/N$.
+In fact $Na_-\ge e^{-6\beta}$. Delete a site $x$ and its incident bonds, writing $H^\circ$
+for the remaining exponent with field $h$ and $\Pi_x=E_{11}^{(x)}$.
+For $H=H_0+hQ_1$, eigenvalue monotonicity gives
+$\Tr e^H\le e^{6\beta}(N-1+e^h)\Tr e^{H^\circ}$.
+In the product of color one at $x$ with an eigenbasis of $H^\circ$, each incident swap has
+nonnegative diagonal since its compression is $\Pi_y$ at the other endpoint $y$.
+Scalar Jensen on these vectors gives $\Tr(\Pi_x e^H)\ge e^h\Tr e^{H^\circ}$.
+Thus $p'_L(h)\ge e^{h-6\beta}/(N-1+e^h)$. Integrate from $h<0$ to zero,
+let $L\to\infty$, then take the left derivative.
 We collect the thermodynamic facts needed also for the radius arguments.
 
 \begin{lemma}[Equilibrium face]\label{lem:face}
@@ -732,6 +779,69 @@ The spin pressure is even by color interchange, so $a_-=1/2-m$ and $\rho=2m$.
 The extra information missing in Example~\ref{ex:signs} is now apparent.
 Equality across spatial scales controls the arcs by \eqref{eq:fourier}, so independent reconnection
 fixes the higher moments.
+
+\subsection{Mass outside the macroscopic cycles}\label{sec:depletion}
+The single-site estimate loses the contribution of low frequencies.
+We adapt Roepstorff's strengthened Bogoliubov inequality and spin-wave bound
+\cite[eqs.~(1), (7) and (20)]{roep} to a pair of colors in the swap model.
+We include a finite-dimensional proof by the log-sum inequality.
+The resulting estimate controls the right field slope, which for two colors determines $\rho_2$.
+The link to the left slope for higher colors will follow from Proposition~\ref{prop:spectra}.
+
+\begin{lemma}[Low-frequency bound]\label{lem:thermal}
+Let $b_+=p'(0+)$, $r=(Nb_+-1)/(N-1)>0$ and $a=(1-r)/N$.
+With $\varepsilon(k)=2\sum_{j=1}^3(1-\cos k_j)$,
+\begin{equation}\label{eq:bose}
+ a\ge r\int_{[-\pi,\pi]^3}
+ \frac{1}{\exp\{\beta(1+2a/r)\varepsilon(k)\}-1}\,\frac{dk}{(2\pi)^3}.
+\end{equation}
+In particular if $r\to1$ as $\beta\to\infty$, then
+$\liminf_{\beta\to\infty}\beta^{3/2}a\ge\zeta(3/2)/(4\pi)^{3/2}$.
+\end{lemma}
+\begin{proof}
+Favor color two with exponent $H=H_0+hQ_2$, $h>0$, and use brackets for this state.
+Write $\Pi_i^x=E_{ii}^{(x)}$, $a_h=\langle\Pi_1^x\rangle$,
+$b_h=\langle\Pi_2^x\rangle=p'_L(h)$ and $d=b_h-a_h>0$ by strict convexity.
+Set $F_x=E_{12}^{(x)}$ and, for a torus frequency $k$,
+\[
+ A=V^{-1/2}\sum_x e^{ik\cdot x} F_x,\quad
+ s_k=\langle AA^*\rangle,\qquad
+ D_k=\langle[[H,A],A^*]\rangle .
+\]
+Then $\langle A^*A\rangle=s_k+d$ and $V^{-1}\sum_k s_k=a_h$.
+In an eigenbasis of $H$, with Gibbs probabilities $p_i$, put
+$u_{ij}=p_i|A_{ij}|^2$, $v_{ij}=p_j|A_{ij}|^2$.
+The log-sum inequality in both directions gives
+\[
+ D_k=\sum_{i,j}(u_{ij}-v_{ij})\log(u_{ij}/v_{ij})
+ \ge d\log(1+d/s_k),
+\]
+omitting common zeros.
+
+The field contributes $hd$. For $P=P_{xy}$ the commutator $[P,F_x+F_y]$ vanishes.
+Reflection interchanging $x,y$ makes the two diagonal coefficients equal, so this bond contributes
+$\beta|e^{ik\cdot x}-e^{ik\cdot y}|^2/V$ times
+\[
+ \langle[[P,F_x],F_x^*]\rangle
+ =\langle P\Pi_1^x+\Pi_2^xP-\Pi_1^x\Pi_2^y-\Pi_2^x\Pi_1^y\rangle
+ \le a_h+b_h.
+\]
+Indeed $P\Pi_i^x=\Pi_i^y P\Pi_i^x$ and Cauchy--Schwarz bounds its expectation by
+$\langle\Pi_i^x\rangle$ in modulus. Hence
+\[
+ a_h\ge\frac{d}{V}\sum_k
+ \frac{1}{\exp\{h+\beta(1+2a_h/d)\varepsilon(k)\}-1}.
+\]
+At differentiability points of $p$, convexity gives $b_h\to p'(h)$ as $L\to\infty$,
+and $a_h=(1-b_h)/(N-1)$. For small such $h$ the limiting $d$ is positive.
+Take the Riemann sum limit and then $h\downarrow0$ through these points.
+Now $d\to r$ and Fatou gives \eqref{eq:bose}.
+After $k=u/\sqrt\beta$, a second application of Fatou bounds the scaled liminf from below by
+\[
+ \int_{\mathbb R^3}\sum_{j\ge1} e^{-j|u|^2}\,\frac{du}{(2\pi)^3}
+ =\frac{\zeta(3/2)}{(4\pi)^{3/2}} .\qedhere
+\]
+\end{proof}
 
 \section{Sparse pins and returns for two colors}\label{sec:pins}
 We seek the matching lower bound $\liminf_L \E p_2(X_L)\ge4m^2/3$.
@@ -941,13 +1051,15 @@ the moment bounds.
 
 \subsection{Induction on the pin set}\label{sec:pinind}
 \begin{proposition}[Sparse blocking]\label{prop:pins}
+Let $A=\lceil C_0\beta\rceil$ for a sufficiently large absolute $C_0$.
+For a nonempty sparse test $T$ at a common deterministic slice let
+$b_T$ be the largest number of its points within distance $4A$ of any one of them.
 For all sufficiently large fixed $\beta$, $L\ge L_*(\beta)$, $L^{-5/2}\le q<1$ and any additional
 deterministic real pins,
 \begin{equation}\label{eq:pin}
- \Pr_E(T\text{ entirely blocked})\le p^{|T|},
- \qquad p=\beta^{-9/10},
+ \Pr_E(T\text{ entirely blocked})\le (C b_T\beta^{-3/2})^{|T|}\le p^{|T|},
+ \qquad p=\beta^{-9/10}.
 \end{equation}
-for sparse tests at a common deterministic slice.
 \end{proposition}
 \begin{proof}
 The empty test is immediate.
@@ -956,7 +1068,8 @@ Otherwise the right side of \eqref{eq:avoid} uses the larger pin set $P$.
 First restrict real pins and tests to a finite time grid containing the seam, of mesh at most
 $p^{12}$.
 Induct downwards from the fully pinned grid, where the assertion is immediate.
-Assume the bound for $P$.
+Only the weaker bound $p^{|T|}$ for all sparse tests at grid times under $\Pr_P$
+is needed in the induction step. We will recover the stronger bound under $\Pr_E$.
 All geometry in the induction step is under $\Pr_P$.
 
 At any deterministic time, six given distinct sites are blocked with probability at most $Cp^6$, by
@@ -971,8 +1084,7 @@ n/4\rceil}$.
 Taking subsets in the first alternative gives a combined bound $(C\sqrt p)^n$.
 Thus \eqref{eq:tail} applies at each deterministic time.
 
-\emph{Regular slices.} Put $A=\lceil C_0\beta\rceil$ for a large absolute $C_0$.
-Fix an anchor at each test point.
+\emph{Regular slices.} Fix an anchor at each test point.
 At a fixed slice lift the holes in the ball of radius $\lfloor L/5\rfloor$ around a test site $z$,
 declaring all other sites in $\mathbb Z^3$ available.
 Apply Lemma~\ref{lem:routes} with $D=100$ and choose $M_0\ge\max\{M(100),40\}$ for both the
@@ -1031,20 +1143,38 @@ Taper the flow linearly between distances $L/12$ and $L/7$ from $z$, project to 
 summation by parts.
 The divergence error has two-norm at most $CL^{1/2-\kappa}$, by $O(L^{-1})$ variation per edge and the
 decay in the annulus.
-Given a sparse list of $s$ anchors and arbitrary subprobabilities $\lambda_i$ on holes within $A$ of
-their anchors, zero at irregular anchors, summing these flows gives
+
+\emph{Averaging the sources.} A packet that has had time to diffuse saves a further
+factor $\beta^{-1/2}$ in the squared flow norm.
+At each of the $s=|T|$ anchors let $\lambda_i$ be a subprobability on holes within $A$
+of the anchor, zero at irregular anchors, with $\|\lambda_i\|_2\le C\beta^{-3/4}$.
+Then
 \begin{equation}\label{eq:flow}
  |\langle\textstyle\sum_i\lambda_i,v\rangle|
- \le C(s A^\alpha)^{1/2}\mathcal D(v)^{1/2}
+ \le C(s b_T\beta^{-1/2})^{1/2}\mathcal D(v)^{1/2}
           +Cs L^{1/2-\kappa}\|v\|_2 .
 \end{equation}
-Indeed the absolute inner product of two point flows is bounded by $C(1+D)^{3-2\kappa}$ for source
-distance $D$.
-Split into balls of radius $D/2$ about the sources and dyadic shells outside, using volume growth at
-most cubic.
-There are $O(A^\alpha)$ anchors within $4A$ of any one anchor and the more distant shells sum by
-$2\kappa-3>\alpha$.
-This proves the squared norm bound in \eqref{eq:flow}.
+Indeed, two point flows of decay exponent $a$ with $3/2<a<3$ have absolute
+inner product at most $C(1+D)^{3-2a}$ for source distance $D$.
+Split into balls of radius $D/2$ about the sources and dyadic shells outside, using
+volume growth at most cubic.
+
+For each source $y$ split its flow at distance $A$ from $y$. The outer part has squared
+norm $O(A^{3-2\kappa})$. On the inner part the exponent is still two. An edge there is
+within $2A$ of the anchor, so its preimages lie within $3A$ by the sublinear route bound,
+where the hulls have bounded size. The inner products of these inner parts are thus
+bounded by $C/(1+D)$. Splitting at $\sqrt\beta$ and using Cauchy--Schwarz gives
+\[
+ \sum_{y'}\frac{\lambda_i(y')}{1+\mathrm{dist}(y,y')}
+ \le C\beta^{1/4}\|\lambda_i\|_2+\beta^{-1/2}\le C'\beta^{-1/2}.
+\]
+Hence each flow averaged against $\lambda_i$ has squared norm
+$O(\beta^{-1/2}+A^{3-2\kappa})=O(\beta^{-1/2})$ by the triangle inequality for the outer parts.
+For each anchor use Cauchy--Schwarz for the at most $b_T$ nearby anchors.
+For more distant ones the source separation is at least half the anchor distance.
+Summing the bound with $a=\kappa$ on dyadic shells costs
+$O(A^{\alpha+3-2\kappa})=O(\beta^{-1/2})$ per anchor by sparsity.
+This proves \eqref{eq:flow}.
 
 \emph{Returns.} Condition on the exposure and use \eqref{eq:stop}.
 Ignore the other real stops, which can only increase the probability of returning to $T$ before the
@@ -1070,14 +1200,19 @@ On regular intervals the squared two-norm $H$ of a killed unit packet satisfies 
 the first estimate.
 Other intervals and forced transports are contractions.
 Integrate over each half, using the adjoint on the second half and Cauchy--Schwarz at the midpoint, to
-bound killed entries by $C\beta^{-3/2}$ on the good event.
-Sparsity bounds the expected direct term by $Cs(e^{-c\beta}+\Delta+A^\alpha\beta^{-3/2})$.
+bound killed entries by $C\beta^{-3/2}$ on the good event. Both halves use the same
+killing ball centered at the starting anchor, so only its regularity is needed.
+At most $b_T$ targets remain in the killing ball. The expected direct term is thus at most
+$Cs(e^{-c\beta}+\Delta+b_T\beta^{-3/2})$.
 
 \emph{Cross terms.} For each term propagate the test packets in the corresponding direction to elapsed
 time $v\in[\beta/3,2\beta/3]$ and propagate $g$ back from the end by the adjoint suffix to give
 $Y(v)$.
-Discard escaped mass and packets at irregular anchors on this slice, costing at most
+Discard escaped mass, packets at irregular anchors on this slice and those whose anchors
+are irregular for more than $\beta/100$ of the turn. This costs at most
 $Cs(e^{-c\beta}+\Delta)$ in expectation since $\|Y\|_\infty\le1$.
+The remaining killed packets satisfy $\|\lambda_i\|_2\le C\beta^{-3/4}$ by the heat
+estimate over at least $\beta/3-\beta/100$ regular time.
 Apply \eqref{eq:flow} and average over $v$.
 Along the suffix $\int \mathcal D(Y(v))\,dv\le\mathcal D_U(g)$, since the full norm loss is at least
 twice the integrated heat energy and $\|g\|^2-\|Ug\|^2\le2\mathcal D_U(g)$, also with $U^*$ in place
@@ -1085,17 +1220,17 @@ of $U$.
 Moreover $\|Y\|_2\le\|g\|_2$.
 Thus the two remaining pairings together are at most
 \[
- C\left(\sqrt{s A^\alpha/\beta}
+ C\left(\sqrt{s b_T\beta^{-3/2}}
        +s L^{1/2-\kappa}/\sqrt q\right)\mathcal D_U(g)^{1/2}.
 \]
 Absorb by \eqref{eq:return} and divide by $s$. Since $s\le C L^\alpha$,
 \[
  r_T\le C\big(e^{-c\beta}+\Delta+
- A^\alpha\beta^{-3/2}+A^\alpha/\beta+L^{\alpha+1-2\kappa+5/2}\big)<p/2
+ b_T\beta^{-3/2}+L^{\alpha+1-2\kappa+5/2}\big).
 \]
-for large $\beta$ then sufficiently large $L$.
-The last exponent is $-.47$, and $A^\alpha/\beta=O(\beta^{-.99})$.
-Equation \eqref{eq:avoid} completes the induction.
+The last exponent is $-.47$. Increase $L_*(\beta)$ to make that term at most $\beta^{-3/2}$.
+Since $1\le b_T\le C A^\alpha$ and $\Delta=O(\beta^{-12/5})$, \eqref{eq:avoid} proves
+both bounds for all sufficiently large $\beta$, closing the induction.
 Any finite prescribed times can be added to the grid, proving \eqref{eq:pin}.
 \end{proof}
 
@@ -1111,16 +1246,16 @@ The others are exposed and have fair independent colors.
 Hole cycles have the favored color.
 
 \begin{lemma}[Singleton bound]\label{lem:positive}
-For sufficiently large $\beta$, $2m\ge1-\beta^{-9/10}>0$.
+For sufficiently large $\beta$, $2m\ge1-C\beta^{-3/2}>0$.
 \end{lemma}
 \begin{proof}
 Set $q_L=L^{-5/2}$, $h_L=-\log(1-q_L)$ and $p_L^{\rm sp}(h)=V^{-1}\log\Tr\exp(H_0+h\sum_iY_i)$.
 At the seam let $\mathcal H$ be the holes.
 The conditional spin mean along the field is $+1/2$ there and zero elsewhere.
-The singleton case of \eqref{eq:pin} gives
-$(p_L^{\rm sp})'(h_L)=\E_{h_L}|\mathcal H|/(2V)\ge(1-\beta^{-9/10})/2$.
+Proposition~\ref{prop:pins} with $b_T=1$ gives
+$(p_L^{\rm sp})'(h_L)=\E_{h_L}|\mathcal H|/(2V)\ge(1-C\beta^{-3/2})/2$.
 For fixed $h>0$ and large $L$, evenness and convexity give
-$p_L^{\rm sp}(h)-p_L^{\rm sp}(0)\ge(h-h_L)(1-\beta^{-9/10})/2$.
+$p_L^{\rm sp}(h)-p_L^{\rm sp}(0)\ge(h-h_L)(1-C\beta^{-3/2})/2$.
 Divide by $h$, let $L\to\infty$ then $h\downarrow0$ and rotate axes to identify the derivative in
 \eqref{eq:two}.
 \end{proof}
@@ -1156,7 +1291,7 @@ In the $Y$ eigenbasis the field $e^{zY}$ contracts the disk for $\Re z>0$.
 Real determinant-one matrices in the $Z$ basis preserve the disk projectively, since the other
 coordinate is $\xi=i(1-x)/(1+x)$ in the upper half-plane.
 Consequently
-$e^{hY/2} e^{hz f Z}e^{hY/2}$ is a strict contraction in the above sense for $|f|\le1$, $0<h\le1$ and
+$e^{hY/2} e^{hz f Z}e^{hY/2}$ is a strict contraction in the above sense for real $|f|\le1$, $0<h\le1$ and
 $|\Im z|<1/4$.
 After the first half-field, $|x|\le e^{-h/2}$, so $\sin(\arg\xi)\ge\tanh(h/2)>h/4$.
 The middle factor changes the argument by at most $h|\Im z|$ and the last factor contracts again.
@@ -1311,7 +1446,9 @@ It has length at most the number of sites above the hull, $O_\beta(n^3)$, unless
 exception applies.
 An edge leaving the hull crosses a good exterior box of clearance at least four.
 Both ends lie within one coarse step by the excursion bound, precluding winding to another lift.
-Edges inside are already local.
+For an edge with both ends inside, its realization either stays in the lifted hull or visits
+a good exterior box on first exit. In the second case the same excursion bound confines
+the entire realization to within $d/2$ of that visit, even if it returns to the hull.
 
 Each contact has a fixed-position interval of length at least $\delta$ or would give a nearby time
 flag.
@@ -1425,7 +1562,7 @@ Following~\cite[Sections 6--8]{sphere}, we test radii $y$ by the functions $xy-y
 Two distinct radii would force incompatible contacts with a single harmonic minorant.
 
 \begin{lemma}[Zero-sum insertions]\label{lem:replica}
-For any fixed number of uncoupled copies of $H_0$, any equilibrium state of the combined model has
+For any fixed number of uncoupled copies of $H_0$, any translation-invariant equilibrium state of the combined model has
 equilibrium marginals by entropy subadditivity.
 In it, every product of two zero-sum local spin combinations on distinct copies has zero expectation.
 \end{lemma}
@@ -1481,7 +1618,7 @@ Choose $D_B=1+96c_B B^3$.
 Both matrices annihilate constants.
 Factor each as a sum of real $vv^t$ with $\sum v_i=0$.
 
-Use generators $G_\alpha=i\sum v_jY_j$ for $Q$ and $\sum v_j X_j,\sum v_j Z_j$ for $Q'$, over all
+For $L>2W$ use generators $G_\alpha=i\sum v_jY_j$ for $Q$ and $\sum v_j X_j,\sum v_j Z_j$ for $Q'$, over all
 translates.
 Add a static term
 $T=-2c_B(B-1)B^2\sum_{\langle i,j\rangle}(X_iX_j+Y_iY_j+Z_iZ_j)$.
@@ -1547,7 +1684,9 @@ Cover by finitely many disks on whose doubles $s(\Re z)$ oscillates by less than
 Bound the supremum of $|F_k|^2$ by its integral on the double times a fixed constant by submean, then
 apply Markov.
 
-Select samples passing both tests on expanding compact sets with $\epsilon\downarrow0$.
+For fixed $K,\epsilon$ the exponential upper tail is smaller than the second-moment lower bound
+eventually. Exhaust the half-plane by compact sets containing the two points and select such
+samples on a subsequence with $\epsilon\downarrow0$.
 The two harmonic logarithm values attain their respective bounds in the limit since their sum does.
 Local upper bounds and a lower bound at one interior point give harmonic compactness by Harnack
 applied to a constant minus the logarithm on bounded connected subdomains.
@@ -1593,15 +1732,9 @@ Rotation and coloring give
 This proves \eqref{eq:two} by Theorem~\ref{th:color} with $\rho=2m$.
 Neither the pin nor the rectangle argument requires even sides.
 
-\emph{Mass lost to small cycles.}
-Condition on all clocks away from the six edges incident to a given site.
-Relative to the empty incident history, $k$ insertions multiply the tilt by at most $2^k$.
-With $K\sim\mathrm{Poisson}(6\beta)$ under the prior, the conditional probability of no incident ring
-is at least
-$\Pr(K=0)/\E2^K=e^{-12\beta}$.
-If $I_L$ is the fraction of such isolated sites, then
-$\sum_{i\le j} X_{L,i}\le 1-I_L+j/V$.
-Take expectations, use \eqref{eq:two} at fixed $j$, then let $j\to\infty$. This gives $2m\le1-e^{-12\beta}$.
+By symmetry $p'(0+)=1/2+m$, so $r=2m$ in Lemma~\ref{lem:thermal}.
+Lemma~\ref{lem:positive} gives $r\to1$ and the upper bound on $1-2m$.
+The lower bound follows from \eqref{eq:bose}, giving also \eqref{eq:thermal} for $N=2$.
 \end{proof}
 
 \section{Matrix measurements and initial scales}\label{sec:measure}
@@ -1929,7 +2062,7 @@ The signed change of direction has imaginary entries after quantization.
 We implement the counted-transfer argument of~\cite{ms,pw} with full lattice swaps.
 Replacing an insertion by a real function of clocks puts it in a phase of modulus one.
 
-Let $\ell=\log R$, $h=R^{-1.01}$.
+Let $\ell=\log R$ and $R^{-1.01}\le h\le R^{-1}$.
 A subpower below is a uniform deterministic $R^{o(1)}$.
 For an orthonormal pair of colors in any common rotated basis, let $p:\mathcal H\to\mathbb R^3$ give
 the coordinates of the traceless two-dimensional compression in the orthonormal Pauli basis
@@ -1942,7 +2075,9 @@ Each $D_e$ is a real linear combination, of total absolute coefficient mass at m
 \end{equation}
 Here $f$ is a real-valued measurable function of the indicated longitudinal projections.
 For each class all labels use the same $p,\xi$.
-A fixed finite number of classes and integration in common auxiliary variables are allowed.
+We allow a fixed finite number of classes and an average over shared auxiliary variables
+under a probability measure. The bounds on supports, multiplicities and total absolute
+coefficients hold uniformly in those variables.
 
 \begin{proposition}[Current bound]\label{prop:current}
 Uniformly for either sign, $\beta\ge1$, and any prescribed sublist of size $m$,
@@ -2122,9 +2257,14 @@ No probabilistic domination of complex weights is needed.
 \emph{Moving the letters.} Fix normalized offsets $v_i$ in the consecutive subintervals of
 $[0,\Delta]$ or $[-\Delta,0]$.
 Move the letters to $t+zv_i$ for $0\le z\le1$, in the same order, fixing the diagonal.
-In the remaining weighted trace, differentiating in $z$ replaces one letter $Y$ by $v_i[Y,G+uhQ]$ and
-sums over letters.
-This identity holds through order $d+1$ as long as the new supports stay inside the unobserved ball.
+Write $W_z(\mathbf Y)$ for the trace with the remaining weight and moving letters
+$\mathbf Y=(Y_1,\ldots,Y_k)$. With $H=G+uhQ$ the identity we need is
+\[
+ W_z(\mathbf Y)-W_0(\mathbf Y)
+ =\sum_{i=1}^k v_i\int_0^z
+ W_s(Y_1,\ldots,Y_{i-1},[Y_i,H],Y_{i+1},\ldots,Y_k)\,ds .
+\]
+We iterate it through order $d+1$ while the new supports stay inside the unobserved ball.
 
 \emph{General weights.} Start with cylinders of fixed-time indices and interval counts.
 Indices insert diagonal projections.
@@ -2152,6 +2292,8 @@ most $C(k+j)\ell^6$ sites and lies in $B_{\ell^4}(e)$.
 Summing over the choice of letter, the meeting generator terms and both products in a commutator costs
 at most $C(k+j)^2\ell^6$ times the previous product norm bound, in addition to $\Delta$.
 All insertions cost only polylogarithmically many sites.
+To bound a remaining weighted trace by $F(u)$, include the inverse product of the removed
+phases in the test. This has modulus one and adds only their local observations.
 Thus the penalized remainder is at most
 \[
 2\|D\| C_N^k (C\ell^{10}\Delta)^{d+1}F(u)
@@ -2332,6 +2474,8 @@ Telescope \eqref{su19}.
 Up to sign and the exterior $t$, the coefficient of $iv\cdot(U\times W)$ is the product of the two
 weights divided by the two step arguments.
 These cancel in one slab weight for an internal step, one in each weight on the link.
+Treat the two arrays as separate variables until the cancellations have been made, even if
+some of their physical blocks coincide.
 Polynomial cancellation extends the identity through zeros by perturbation within the safe half-disk
 constraints.
 
@@ -2425,7 +2569,7 @@ $b_R/2$ gives \eqref{su21}.
 Index zero satisfies \eqref{su21} directly.
 
 \begin{proposition}[Simultaneous directional order]\label{prop:order}
-There is a fixed $K_0$ such that for $\beta\ge s_*^2$ and every disjoint family of $k$ cells of width
+There is a fixed $K_0$ such that for $\beta\ge s_*^2$ and every disjoint family of $k$ cells of dyadic width
 $R\ge s_0$ with torus side $L\ge K_0(R+s_*)$,
 \begin{equation}\label{su22}
 \mathbb P(\text{all fail regular success})\le e^{-k R^\kappa}.
@@ -2857,8 +3001,9 @@ $k'R^{1.98+o(1)}$ since $\alpha+.40(3-\alpha)=1.92$.
 Elsewhere Lemma~\ref{lem:transport} applies locally.
 The fixed paths need only unmarked cells, even if marked cells improve.
 
-\emph{Restricted divergence.} Outside the full charges the two coordinates agree except possibly on
-poor units.
+\emph{Restricted divergence.} First sum by parts for $\widetilde P-P$ on the fixed
+unmasked edge set. Only then classify units using the tilted records, so no random boundary
+is introduced. Outside the full charges the two coordinates agree except possibly on poor units.
 Multiply their difference by the restricted divergence, bounded by $C/R^3$ plus $C/R^2$ on the fixed
 mask boundary list of at most $C k'R^2$ endpoints.
 Scale tests use only $C/R^3$.
@@ -2872,7 +3017,8 @@ This proves \eqref{su36} using a deterministic list throughout.
 
 \emph{Pressure comparison.} Equation~\eqref{su7} costs at most $k'R^{3-1.02+o(1)}$ before the $R^{-2}$
 normalization, since each support is polylogarithmic.
-Apply \eqref{su8} at fixed bases to both signs of $h\sum\widehat D_e$ and integrate.
+Take $h=R^{-1.01}$ and apply \eqref{su8} at fixed bases to both signs of
+$h\sum\widehat D_e$, then integrate.
 Equations \eqref{su15} and~\eqref{su35} give
 \[
 \left|\int w\Tr\nu\sum_{e\in\mathcal L}\widehat D_e\right|
@@ -2933,6 +3079,48 @@ They have widths at least $s_0$, and the side condition in \eqref{su22} passes t
 Ordinary ascending induction proves \eqref{su22} at all remaining widths.
 \end{proof}
 
+\subsection{The power in the simultaneous estimate}
+The exponent $.94$ leaves room to start the induction. Once it has started,
+the same cells satisfy a stronger estimate without any change of temperature.
+
+\begin{lemma}\label{lem:power}
+Under the hypotheses of Proposition~\ref{prop:order}, for every $\eta>0$ the right side
+of \eqref{su22} may be replaced by $\exp(-c_\eta k R^{1-\eta})$, with $c_\eta>0$.
+\end{lemma}
+\begin{proof}
+Only $0<\eta<.06$ needs proof. Set $\eta=6u$ and use the rate
+\[
+ f(s)=\max\{s^\kappa,c s^{1-6u}\},\qquad 0<c\le1.
+\]
+In the step above $s_*$ suppose disjoint lists at smaller widths have the asserted
+bound with rate $f$. We check that the step works for all sufficiently large $R$
+depending on $u$ but uniformly in $c$.
+
+In Lemma~\ref{lem:counts} replace the exceptional probability by $e^{-3k f(R)}$.
+For large widths this follows from $f(s)\ge (s/R) f(R)$ and $\lambda>1$:
+$m f(s)\ge10 k f(R)$ in the packing argument.
+All smaller-width costs still use $s^\kappa$, including the definition of
+exceptional units. Their tails have powers greater than one, and the exponent
+$1.096$ in the tilted large-width count also exceeds one.
+Thus \eqref{su24} allows density $\exp(C k'R^{1-4u}\ell^4)$.
+No chart, mask or path changes.
+
+In Lemma~\ref{lem:tests} use exponent $1-5u$ in \eqref{su32}, set
+$t_*=R^{1-4u}/\tau$, and use penalty coefficient $R^{-1-2u}$ in \eqref{su33}.
+A violation still gives $\log\E e^K\ge k'R^{1-4u}/4$.
+The oscillation is at most $R^{-1-2u+o(1)}$, so the entropy exponent is
+$\max(1-4u,3-2(1+2u))=1-4u$.
+The charge exponent is $\max(1.92,1.90,2-2u)=2-2u$ apart from subpowers.
+With $h=R^{-1-u}$, the three exponents before division by $R^2$ in the
+pressure comparison are $2-2u,2-3u,2-u$, all strictly below two.
+This proves the modified test estimate. The prescription count still costs
+$o(kR^\kappa)$ in the logarithm, and $f(R)\le R^{1-6u}$, closing the step.
+
+Finally take $c$ small enough that $f(s)=s^\kappa$ up to this threshold and
+$s_*$. Proposition~\ref{prop:order} supplies this entire initial interval.
+Ascending induction now proves the claim.
+\end{proof}
+
 \section{From directional order to the ranked law}\label{sec:rank}
 \subsection{A box and the torus}\label{sec:box}
 Let $B$ be a uniformly translated dyadic cube of side $r$, and let $U_B,U_\Lambda$ denote the two
@@ -2983,9 +3171,12 @@ coefficient mass $O(1/|B|)$.
 Complex linear combinations are allowed.
 In particular simultaneous \emph{diagonal} fractions, centered at $1/N$, have in the limit the
 distribution of the diagonals of the record matrices, by polynomial approximation on compact sets.
+Taking $A=vv^*$ for a countable dense set of unit vectors $v$ also shows that each limiting
+$U_C+I/N$ is positive semidefinite. Indeed the corresponding quantum average has spectrum
+in $[0,1]$. Since the trace is one, $|U_C|\le r_0$ in the limit.
 
 \subsection{Visits of long arcs}\label{sec:visits}
-Now $\lambda_C=|C|/V$, $\mu_C=|C\cap B|/|B|$ for permutation cycles, and $c=m_\infty/M_0$.
+Now $\lambda_C=|C|/V$, $\mu_C=|C\cap B|/|B|$ for permutation cycles, and $c=m_\infty/r_0$.
 The magnitudes in \eqref{su37} can differ.
 We need a lower bound on the constant mode and decay of the other modes.
 
@@ -3072,11 +3263,12 @@ Apply Lemma~\ref{lem:grid} to the atoms $\one_B(x_s)/|B|$ at $s/l$ and $\mu_C$ t
 The zero modes agree, and \eqref{su42} controls the maximum over qualifying cycles.
 Uniformly for $|I|\ge\eta V$ the box fraction is therefore
 $\mu_C|I|/l+o_{\Pr}(1)\ge c\lambda_C|I|/l-o_{\Pr}(1)\ge c\eta-o_{\Pr}(1)$.
-This proves \eqref{su38}.
+This proves \eqref{su38}. The proof uses only alignment and the vanishing
+coincidence error, so it also holds along $r\to\infty$, $r/L\to0$ through dyadic widths.
 \end{proof}
 
 \subsection{Identifying the random radius}\label{sec:global}
-\begin{proof}[Conclusion of Theorem~\ref{th:many}]
+\begin{proof}[Global assertion of Theorem~\ref{th:many}]
 Apply Theorem~\ref{th:arc} using~\eqref{su38} with $a(\eta)=c\eta/2$.
 Fix a rank-convergent subsequence with limit $MP$, $P\sim\PD(N)$ independent of $M$.
 Pass further for convergence of the bounded global records if necessary.
@@ -3106,6 +3298,140 @@ Normalization $x\mapsto x/\|x\|_2$ is continuous away from zero in $\ell^2$.
 Every subsequence has a further subsequence with the same normalized limit $P/\|P\|_2$, proving full
 convergence.
 \end{proof}
+
+\subsection{The same partition in a growing box}\label{sec:joint}
+\begin{proof}[Joint assertion of Theorem~\ref{th:many}]
+First take a cube $B$ of dyadic side $r\to\infty$, $r/L\to0$.
+We use an independent uniform translation for the moment. All alignment and
+arc estimates are translation invariant and the sorting argument below removes
+any dependence on tie breaking in the limit.
+Write $\lambda=X_L$, $\mu=Y_L$ in global
+order and $t_L=\|\mu\|_2/\|\lambda\|_2$. We first show that a cut piece small in volume
+is small in $B$, even when the cut depends on the permutation.
+
+By \eqref{su39} and the norm comparison following it, applied in both directions,
+$J\to0$ and $\mathrm{dist}(t_L,[c,c^{-1}])\to0$ in probability.
+Here $\|\lambda\|_2$ stays away from zero in probability since all its subsequential limits
+have law $M\|P\|_2$ with $M\ge c>0$.
+Indeed $J=\|\lambda\|_2^2\|\mu\|_2^2-\langle\lambda,\mu\rangle^2$,
+so nonnegativity gives
+\[
+ \|\mu-t_L\lambda\|_2^2
+ \le 2J/\|\lambda\|_2^2 .
+\]
+For cycles of length at least $\eta V$, the interval conclusion after \eqref{su42} now gives
+$\mu_B(I)=t_L\lambda(I)+o_{\Pr}(1)$ uniformly on their arcs, where
+$\lambda(I)=|I|/V$. On shorter cycles the absolute error is at most
+$t_L\eta+\|\mu-t_L\lambda\|_2$. Letting $\eta\downarrow0$ gives
+\begin{equation}\label{eq:proportion}
+ \sup_{C,\ I\subseteq C\ {\rm arc}}|\mu_B(I)-t_L\lambda(I)|
+ \ \longrightarrow\ 0\quad\text{in probability}.
+\end{equation}
+
+\emph{Two weights per piece.}
+Use a second, independently translated box for the marks in
+Proposition~\ref{prop:reroute}. Its width is fixed when taking the large-volume limit there.
+The total variation comparison still holds with $B$ adjoined independently.
+Repeat the diagonal choice in Section~\ref{sec:reroute}.
+For each fixed number of marks the normalized input density is bounded, so we may take
+$L$ large enough that $t_L\le 2/c$ and the error in \eqref{eq:proportion} is at most
+the chosen piece tolerance, with probability tending to one under that input.
+Thus the largest cut piece and largest untouched cycle tend to zero in both weights.
+
+For each incoming piece use its volume fraction and its fraction of $B$.
+Let the two totals over the pieces be $H$ and $H_B$.
+Apply the sampling variance estimate of Section~\ref{sec:reroute} to each coordinate
+of the same Ewens permutation. In decreasing order of Ewens label counts the paired
+weights differ in $\ell^2\times\ell^2$ by $o_{\Pr}(1)$ from the label fractions
+multiplied by $(H,H_B)$. Untouched cycles add a vanishing squared norm in each coordinate,
+since their squared weights sum to at most the largest weight.
+Along a further subsequence the totals converge in law, independently of the limiting
+Ewens partition. The first total has positive limit almost surely by the global assertion,
+since sorting its output preserves the norm.
+Every fixed number of leading limiting volume weights are positive and strictly separated
+from one another and the next weight almost surely, by the continuous independent breaks.
+Sorting the pairs by volume therefore preserves each fixed initial order with probability
+tending to one. The squared norms of both tails vanish in probability in the limit
+as the cutoff increases, by the preceding approximation. This proves relative compactness and the representation
+$(MP,SP)$ with $P$ independent of $(M,S)$ in every limit.
+
+\emph{Identifying the two masses.}
+On the same subsequence take a joint record limit.
+By \eqref{su37} and \eqref{su46} it has the form
+\[
+ (U_\Lambda,U_B)=(M' (vv^*-I/N), S' (vv^*-I/N)),
+ \qquad c\le M',S'\le1 .
+\]
+Conjugation invariance makes the common line Haar independently of the lengths.
+The centered first diagonal entries have the law of $(M',S')Z$ with
+$Z+1/N\sim\mathrm{Beta}(1,N-1)$ independent of the pair.
+On the cycle side independent coloring gives $(M,S)Z$ in law, by Lemma~\ref{lem:ewens}.
+Indeed the centered coloring tails have second moments bounded by the corresponding sums
+of squared weights, which vanish in the limit as the cutoff increases.
+The two diagonal laws agree by the distinct-site comparison. This compares laws only
+and does not assume a joint measurement of records and cycles.
+Taking mixed even powers and dividing by the positive even moments of $Z$ identifies the
+joint laws of the nonnegative pairs on $[0,1]^2$.
+
+Averaging the anchor conditional on all records gives $U_\Lambda$ exactly.
+Testing against continuous functions of $U_\Lambda$ passes this identity to the limit.
+Project onto the common direction to get $\E[S'\mid M']=M'$.
+Finally, the tiling argument of Lemma~\ref{lem:ceiling} also applies to growing boxes
+inside the finite tori. Tile by a fixed cube, take a periodic local limit on that cube,
+then increase its width. The limiting uncentered first color fraction in $B$ is at least $a_-$.
+Its conditional lower endpoint given $S$ is $(1-S)/N$, whence $S\le\rho$.
+This proves \eqref{eq:joint} for these cubes. Normalization is continuous at both
+limiting vectors since their masses are positive.
+
+\emph{General boxes and simultaneous observations.}
+More generally, take any fixed finite list of deterministic probability weights $w$ on
+the torus such that
+$\Delta_w=\max_j\sum_x|w(x+e_j)-w(x)|\to0$ for each weight.
+Here $e_j$ are coordinate steps. Uniform weights on the stated rectangles satisfy this
+condition regardless of their aspect ratios. Use $Y_{L,i}=\sum_{x\in C_i}w(x)$.
+We detail why the preceding argument still applies.
+
+Choose a common dyadic $r\to\infty$ so slowly that $r/L\to0$ and $r\Delta_w\to0$.
+Convolving $w$ with the uniform law on $C_r(0)$ changes it by at most $3r\Delta_w$
+in $\ell^1$, by telescoping. Hence $\max_x w(x)=o(1)$ and
+\[
+ U_w:=\sum_x w(x)m_x=\sum_z w(z)u_r(z)+o(1).
+\]
+Project each $u_r(z)$ onto the global direction, chosen arbitrarily at zero.
+By Proposition~\ref{prop:align} the expected norm of the perpendicular part and
+the expected shortfall of the projection below $m_\infty$ vanish uniformly in $z$
+by translation invariance. Averaging gives the same alignment and lower bound for $U_w$.
+Coincidences in fixed-degree products cost $O(\max_x w(x)+1/V)$ for one weight,
+or the sum of these errors for the list. Thus the distinct-site comparison still
+gives the upper bound $r_0$ and transfers joint diagonal moments.
+For the color floor, convolve each weight first with a fixed cube of side $b$.
+By convexity and translation invariance the expected shortfall is at most that
+of the cube plus $3b\Delta_w$. Pass to a periodic local limit and then send $b$ to infinity.
+
+In Section~\ref{sec:visits} replace $\one_B(x)/|B|$ by $w(x)$ throughout.
+The exterior product and diagonal insertion use only the alignment, the moment
+comparison and nonnegative weights of sum one. They give \eqref{eq:proportion}
+for each weight. All errors can be made small simultaneously for the finite list.
+Apply the sampling variance bound once per weight to the same reconnection, sorting
+only by global volume. This yields a single $P$ independent of all the totals.
+Mixed even powers of the first diagonal entries now identify the full joint law of
+the masses, just as for two coordinates. Finally, for every bounded continuous $f$,
+translation invariance gives
+\[
+ \E[f(U_\Lambda)U_w]=\sum_x w(x)\E[f(U_\Lambda)m_x]
+                  =\E[f(U_\Lambda)U_\Lambda].
+\]
+This gives the asserted conditional mean for each mass. Since the common partition
+is independent of all the masses, $\E[SP\mid M,P]=MP$, giving $\E[Y\mid X]=X$.
+\end{proof}
+
+For two colors at the temperatures of Theorem~\ref{th:two} all these local masses
+are $2m$. Indeed for a fixed cube of side $b$ let $\mu_z$ denote its cycle fractions
+at anchor $z$, in global order. The vector for the convolved weight is
+$\sum_z w(z)\mu_z$. By convexity its expected squared distance to $X_L$ is at most
+the translation average in \eqref{eq:whole}. This tends to zero as $L\to\infty$
+then $b\to\infty$, by equality in Theorem~\ref{th:color}. The convolution costs
+at most $3b\Delta_w$ in $\ell^1$ before taking the limits.
 
 \section{Saturation and the equilibrium face}\label{sec:face}
 Keep $N,\epsilon,\beta$ as in Theorem~\ref{th:many}, with the reduction to $\epsilon\le1/10$ in
@@ -3182,6 +3508,8 @@ sum in the exponent is
 The maximizing orientation is a top eigenvector and the scalar coefficient in parentheses is
 nonnegative.
 In particular $p'(0+)=1-(N-1)a_-$.
+Thus $r=\rho_N$ in Lemma~\ref{lem:thermal}, and $r\to1$ by Theorem~\ref{th:many}.
+This proves \eqref{eq:thermal} also for $N\ge3$.
 
 \subsection{An exact local criterion}\label{sec:gap}
 Take a simultaneous limit of ranks and periodic zero-field local states, denoting the local limit by
@@ -3208,27 +3536,21 @@ Consequently the following are equivalent at this fixed $\beta$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Refine the same subsequence by diagonal extraction so that $U_\Lambda,U_B$ have a joint limit for each
-fixed dyadic width $r$.
-Keep $\psi$ fixed and then let $r$ grow dyadically, taking a further joint limit.
-The box record averages in $\psi$ converge in law to the mixture of $A-I/N$ in \eqref{su47} by
-mean-square convergence in each extreme state, the distinct-site identity and bounded convergence.
-In particular the expected negative part of $|U_B|-s_{\min}r_0$ vanishes.
-The two limiting lengths divided by $r_0$ have the laws of $M,S$ by \eqref{su46} and this mixture.
-
-Conditional on all records, averaging the box anchor gives $U_\Lambda$ exactly.
-Test against continuous functions of $U_\Lambda$ to retain this conditional expectation in the limit.
-By \eqref{su37} the directions agree, so project onto the common direction and condition on the length
-to get \eqref{su48}.
-In the same order of limits we also have
+For each fixed dyadic $r$ the law of the box record average converges to its law
+in $\psi$ by translation invariance and local convergence.
+As $r\to\infty$ these latter laws converge to the $\chi$-mixture of $A-I/N$ in
+\eqref{su47}, by mean-square convergence in each extreme state, the distinct-site
+identity and bounded convergence. Thus the limiting length divided by $r_0$ has law $S$.
+Choose dyadic $r=r(L)$ increasing sufficiently slowly along the subsequence, with
+$r/L\to0$, to retain this marginal limit. Section~\ref{sec:joint} identifies it with the
+box mass in \eqref{eq:joint}, giving \eqref{su48} and the lower endpoint by conditioning.
+In particular the coupling here is realized by the masses of the torus and the box
+with the same limiting partition. Along a further subsequence realizing this coupling,
+boundedness and independence give
 \[
-\E\left|\,|U_\Lambda|-V^{-1}\sum_z|u_r(z)|\,\right|
-                      \longrightarrow0 ,
+ \lim_{L\to\infty}\E\|Y_L-X_L\|_2^2
+ =\E(S-M)^2\,\E\|P\|_2^2=\frac{\E(S-M)^2}{N+1}.
 \]
-since the difference inside the absolute value is nonpositive and projection on the global direction
-(arbitrary at zero) makes its expected magnitude vanish.
-Jensen for the negative part gives the same lower endpoint.
-
 Now $\E(SM)=\E M^2$, giving the displayed deficit by Theorem~\ref{th:many} and its proof.
 Both terms are nonnegative.
 If the first vanishes then $S=\rho$ almost surely, forcing $M=\rho$ by \eqref{su48}.
@@ -3271,6 +3593,98 @@ sufficiently large test width.
 Existence of the pressure does not exclude this possibility.
 Differentiability at zero for an unbounded sequence of these widths would suffice for saturation.
 
+Why must the derivative be taken before the width tends to infinity?
+A slowly rotating state can suppress the box average at a cost of order $r^{-2}$ per site.
+For background on pressures in the repulsive Kac limit see Bru, de Siqueira Pedra and
+Rodrigues Alves~\cite{bra}. Here the strength of the perturbation can also tend to zero.
+
+\begin{proposition}[Left secants and slowly varying rotations]\label{prop:secants}
+For $t>0$ put $D_r(t)=(q_r(0)-q_r(-t))/t$. Along dyadic widths at fixed $\beta$,
+for every fixed $\eta>0$ and all sufficiently large $r$,
+\begin{align*}
+ D_r(t)&\ge m_\infty^2-O_N(r^{-3}) &&(0<t\le r^{-2-\eta}),\\
+ 0\le D_r(t)&\le C_N\left(K^{-3}+\frac{\beta K^2}{tr^2}\right)
+                         &&(t>0,\quad 1\le K<r/N^2,\quad K\text{ integral}).
+\end{align*}
+Thus $D_r(t)\to0$ if $tr^2\to\infty$, whereas
+$\lim_r q_r'(0-)=r_0^2s_{\min}^2>0$.
+
+Moreover for $0<d<m_\infty$, uniformly in $L\ge K_0(r+s_*)$ and the anchor $z$,
+\begin{equation}\label{eq:lengthcost}
+ e^{-C_{N,d}\beta r}\le\Pr_\gamma(|u_r(z)|<d)
+                  \le \exp(-c_\eta r^{1-\eta}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $F(\omega)$ for mean entropy plus mean unperturbed exponent in a
+translation-invariant state and $D(\omega)=q_r(0)-F(\omega)\ge0$. Then
+\[
+ D_r(t)=\inf_\omega\{\omega(B_r)+D(\omega)/t\}.
+\]
+Tile a torus of side a multiple of $r$ by $k$ disjoint $r$-cells. Let $J$ count cells
+where $|u_r|<m_\infty$ at the anchor. Each such cell fails regular success,
+giving the upper bound in \eqref{eq:lengthcost} by Lemma~\ref{lem:power}.
+Take $0<\xi<\min(\eta,1)$ and $a=c_\xi r^{1-\xi}/2$.
+Expanding a product and using that lemma for every subset gives
+\[
+ \E_\gamma e^{aJ}\le (1+(e^a-1)e^{-2a})^k\le\exp(k e^{-a}).
+\]
+Under the measurement in $\omega$ let $f$ be the one-cell probability of this
+length failure. The relative entropy of the restriction with respect to the periodic Gibbs
+state is at least $akf-k e^{-a}$ by data processing and the classical entropy inequality
+for $aJ$. Divide by $kr^3$ and take the volume limit at fixed $r$ to get
+$D(\omega)\ge(af-e^{-a})/r^3$.
+The distinct-site identity gives $\omega(B_r)\ge m_\infty^2(1-f)-O_N(r^{-3})$.
+Use $t=a/r^3\ge r^{-2-\eta}$ for large $r$, $m_\infty^2\le1$ and the fact that $D_r$ is nonincreasing to get the first bound.
+
+\emph{Rotating a box.} We want a slow rotation that cancels every traceless
+matrix on average. For the unitary Fourier matrix $F_N$ put
+\[
+ V(s)=\diag(e^{2\pi i j s})_{0\le j<N},\qquad U(s)=V(s) F_N V(Ns).
+\]
+For a traceless $T$, the entries of $U(s)^*T U(s)$ have frequencies
+$i-j+N(a-b)$ with indices between $0$ and $N-1$.
+Frequency zero requires both differences zero. Its coefficient vanishes
+because $F_N$ has constant entry modulus and $\Tr T=0$.
+
+For $p\in\{1,\ldots,K\}^3$ rotate site $x$ by $U(p\cdot x/r)$.
+On any $r$-cube the average over $p$ of the rotated operator $B_r$ for that cube
+is bounded above by $C_N K^{-3} I$. Indeed for each nonzero frequency $m$ the
+characters with frequencies $mp$ are distinct modulo $r$ since $|m|K<r$.
+For the matrix $A_m$ at frequency $m$ in the Fourier expansion, Parseval gives
+\[
+ \sum_p\left\|r^{-3}\sum_{x\text{ in cube}}
+    e^{2\pi i m p\cdot x/r} A_m^{(x)}v\right\|^2
+ \le r^{-3}\sum_{x\text{ in cube}}\|A_m^{(x)}v\|^2
+ \le \|A_m\|^2\|v\|^2 .
+\]
+Sum over the bounded number of frequencies by Cauchy--Schwarz and then over
+the basis matrices.
+
+Rotate the periodic Gibbs state at side a multiple of $r$ and average over $p$.
+Entropy cannot decrease. On an edge let $A=U_x^*U_y$ be the relative rotation and
+$W=A\otimes A^*$. In expectation the rotated swap $WP$ can be replaced by
+$(W+W^*)P/2$ since reflection exchanges the endpoints in the original state.
+Its difference from $P$ has norm at most $\|I-W\|^2/2=O_N(K^2/r^2)$.
+Applying the finite Gibbs principle to the perturbed exponent and taking the
+volume limit proves the upper bound for $D_r(t)$. Let $K$ increase after $tr^2\to\infty$.
+
+\emph{One local failure.} Center coordinates at the anchor and use the same rotations
+with argument $(p\cdot x/r)\chi(x)$, where $\chi=1$ on the cube and tapers linearly
+to zero at distance $r$ from it. The support of $\chi$ lifts to the lattice. Outside it the rotation is the common matrix $U(0)=F_N$.
+Neighboring arguments differ by $O(K/r)$ and only $O(r^3)$ bonds are affected.
+The relative entropy of the averaged rotated state with respect to $\gamma$ is
+therefore at most $C_N\beta K^2 r$ by the same energy estimate.
+The expected $|u_r(z)|^2$ in that state is at most $C_N(K^{-3}+r^{-3})$ by the
+distinct-site identity. Choose $K$ large in terms of $N,d$ and then $r$ large.
+The probability of length below $d$ is at least $1/2$ there. Binary relative
+entropy gives the lower bound in \eqref{eq:lengthcost}.
+\end{proof}
+
+Thus the power one in the negative logarithm of the failure probability is optimal.
+The estimates do not decide whether a linear lower bound holds for that logarithm,
+or whether the extreme radii coincide.
+
 For fixed $N\ge2$ the pair deficit tends to zero in the iterated limit
 \[
  \lim_{\beta\to\infty}\limsup_{L\to\infty}
@@ -3280,7 +3694,10 @@ by Theorems~\ref{th:two} and~\ref{th:many}.
 For $N\ge3$ one cannot send $\epsilon$ to zero at fixed $\beta$ in Theorem~\ref{th:many}.
 For example, when $\rho>m_\infty/r_0$, take $0<b\le\rho-m_\infty/r_0$ and let $M$ be equally likely to
 equal $\rho$ or $\rho-b$ (treating both radii as hypothetical values obeying~\eqref{su48}).
-Use independent $\PD(N)$ ranks and a uniform complex line independent of both variables.
+Draw $\PD(N)$ ranks independently of $M$ and color them uniformly and independently.
+If $D_i$ are the resulting color shares, take $v_i=\sqrt{D_i}e^{i\phi_i}$ with
+independent uniform phases independent of all preceding choices.
+The line of $v$ is Haar and independent of $M$, and its diagonal agrees with the coloring.
 Give each local box this same line and scalar $S=M$.
 The direction, spectrum, color support and coupling~\eqref{su48} are consistent with these choices.
 
@@ -3445,17 +3862,18 @@ It imposes no obstruction on an estimate that uses the geometry of the homogeneo
 
 \section*{Scope of the finite checks}
 The companion program checks binary sign grids, the third-moment gap, Ewens counts and two-color
-compositions through seven labels, rerouting on four sites with a spectator, color traces, all minors
+compositions through seven labels, reconnected site sets on four sites with a spectator, color traces, all minors
 and stopped kernels for a four-wire word, all sixteen five-wire outcomes and a two-stage circuit.
-Further exact checks cover 23 exponent margins, six surface improvements, swap paths through six
+Further exact checks cover two-site double commutators and rotation frequencies for $2\le N\le6$,
+23 exponent margins for the initial choice of powers, six surface improvements, swap paths through six
 edges, extrapolation through degree 32, two-vertex slab cancellation, exterior products, the zero
 mode, 216 four-site diagonal-insertion traces at $a=6/7$, the three-site heat polynomial and selected
 edge discriminants.
 
-Floating-point tests cover Fourier diagonalization, replica matrices, Laplacian cancellation at
+Floating-point tests cover averaged rotations of matrix units, Fourier diagonalization, replica matrices, Laplacian cancellation at
 $B=2,W=4,L=9$, qutrit surface measurements, a path inequality, angular quadrature, phase selection,
 sampled compression ranks and the three-eigenvalue identity.
-Spatial and pressure estimates, multiscale induction, harmonic selection and convergence in law remain
+Spatial and pressure estimates, multiscale induction, harmonic selection and all limiting laws remain
 analytic arguments.
 
 \section*{Author contributions and use of AI}
@@ -3472,6 +3890,9 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett.
 \href{https://doi.org/10.1090/S0894-0347-08-00618-8}{Negative dependence and the geometry of polynomials}.
 \emph{J. Amer. Math. Soc.} \textbf{22} (2009), no.~2, 521--567.
+\bibitem{bra} J.-B. Bru, W. de Siqueira Pedra and K. Rodrigues Alves.
+\href{https://doi.org/10.4310/ATMP.2024.v28.n1.a3}{From short-range to mean-field models in quantum lattices}.
+\emph{Adv. Theor. Math. Phys.} \textbf{28} (2024), no.~1, 69--159.
 \bibitem{caci} N. Caci, D. Chudy, P. D. Mendez Mariscal, D. Ueltschi and S. Wessel.
 \href{https://doi.org/10.1103/w7fl-yy4x}{Symmetry breaking and thermal phase transition of the spin-1 quantum magnet with $\SU(3)$ symmetry on the simple cubic lattice}.
 \emph{Phys. Rev. B} \textbf{112} (2025), no.~16, 165114.
@@ -3502,15 +3923,21 @@ Preprint, 2026.
 \bibitem{spont} OpenAI.
 \href{https://github.com/openai/math/tree/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026}{Spontaneous magnetization in the quantum Heisenberg ferromagnet}.
 Preprint, 2026.
+\bibitem{bloch} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Blochs-Law-for-Finite-Range-Heisenberg-Ferromagnets-in-Three-Dimensions-October-5-2026}{Bloch's law for finite-range Heisenberg ferromagnets in three dimensions}.
+Preprint, 2026.
 \bibitem{sphere} OpenAI.
 \href{https://github.com/openai/math/tree/main/preprints/The-spherical-magnetization-law-for-the-three-dimensional-quantum-Heisenberg-ferromagnet-October-5-2026}{The spherical magnetization law for the three-dimensional quantum Heisenberg ferromagnet}.
 Preprint, 2026.
 \bibitem{pw} Q. Peng and P. Wu.
-\href{https://doi.org/10.5281/zenodo.25738646}{Long-range order for the three-dimensional quantum Heisenberg ferromagnet on supercritical percolation clusters}.
+\href{https://doi.org/10.5281/zenodo.25738645}{Long-range order for the three-dimensional quantum Heisenberg ferromagnet on supercritical percolation clusters}.
 Preprint, 2026.
 \bibitem{phelps} R. R. Phelps.
 \href{https://doi.org/10.1007/b76887}{Lectures on Choquet's Theorem}.
 Second edition, Lecture Notes in Math. \textbf{1757}, Springer, 2001.
+\bibitem{roep} G. Roepstorff.
+\href{https://doi.org/10.1007/BF01609128}{A stronger version of Bogoliubov's inequality and the Heisenberg model}.
+\emph{Commun. Math. Phys.} \textbf{53} (1977), no.~2, 143--150.
 \bibitem{pins} Y. Shmalo.
 \href{https://doi.org/10.5281/zenodo.25640352}{Non-monotonicity in the loop weight for the interchange process with pinned vertices}.
 Preprint, 2026.
