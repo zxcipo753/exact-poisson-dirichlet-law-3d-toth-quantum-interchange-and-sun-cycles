@@ -9,12 +9,46 @@ from collections import defaultdict
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
 from math import comb, factorial, prod
+from pathlib import Path
+import re
 import numpy as np
 
 if not __debug__:
     raise RuntimeError("Run the checks without -O")
 
 WEIGHTS = (F(1, 3), F(1, 2), F(1), F(5, 4), F(2), F(3), F(7, 2))
+
+
+def check_source():
+    """Static checks for the single-file article and its inline bibliography."""
+    source = Path(__file__).with_name("main.tex").read_text(encoding="ascii")
+    source = re.sub(r"(?<!\\)%[^\n]*", "", source)
+    assert "hypertexnames=false" in source
+    assert not re.search(r"\\(?:color|textcolor)\b|tcolorbox", source)
+    tokens = re.compile(r"\\(?:begin|end)\{[^{}]+\}|\\[a-zA-Z]+|\\.|[{}$]")
+    stack = []
+    environments = 0
+    for match in tokens.finditer(source):
+        token = match.group()
+        if token.startswith(r"\begin{"):
+            stack.append(token.replace("begin", "end", 1))
+            environments += 1
+        elif token == "{" or token == r"\[":
+            stack.append("}" if token == "{" else r"\]")
+        elif token == "$" and (not stack or stack[-1] != "$"):
+            stack.append("$")
+        elif token in ("}", "$", r"\]") or token.startswith(r"\end{"):
+            assert stack and stack.pop() == token, (token, match.start())
+    assert not stack, stack
+    labels = re.findall(r"\\label\{([^}]+)\}", source)
+    refs = re.findall(r"\\(?:eq)?ref\{([^}]+)\}", source)
+    items = re.findall(r"\\bibitem\{([^}]+)\}", source)
+    cited = re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", source)
+    keys = {k.strip() for group in cited for k in group.split(",")}
+    assert len(set(labels)) == len(labels) and set(refs) <= set(labels)
+    assert len(set(items)) == len(items) and keys == set(items)
+    print(f"PASS  ASCII LaTeX, balanced groups, math and {environments} environments, "
+          f"{len(refs)} references and {len(items)} bibliography entries")
 
 
 def compose(p, q):
@@ -55,6 +89,31 @@ def dist(n, gates):
 
 def rising(x, n):
     return prod(x + i for i in range(n))
+
+
+def check_signs():
+    # Prefixes are the midpoints of the equal binary intervals in [-1,1].
+    for n in range(1, 11):
+        den = 2**n
+        sums = sorted(sum(e << i for i, e in enumerate(signs))
+                      for signs in product((-1, 1), repeat=n))
+        assert sums == list(range(1-den, den, 2))
+        for j in (2, 3):
+            prefix = sum(F(1, 2**(i*j)) for i in range(1, n+1))
+            assert prefix / (1-F(1, den**j)) == F(1, 2**j-1)
+    for j, expected in ((2, F(1, 3)), (3, F(1, 6))):
+        # Beta(1,2) first break and the probability of one Ewens cycle.
+        moment = F(2, (j+1)*(j+2)) / (1-F(2, j+2))
+        assert moment == F(2*factorial(j-1), rising(2, j)) == expected
+    for n in range(1, 8):
+        # Each signed coloring has unit unnormalized weight for Ewens(2).
+        counts = [0]*(n+1)
+        for pi in permutations(range(n)):
+            lengths = list(map(len, cycles(pi)))
+            for choices in product((0, 1), repeat=len(lengths)):
+                counts[sum(a*b for a, b in zip(choices, lengths))] += 1
+        assert counts == [factorial(n)]*(n+1)
+    print("PASS  binary sign grids, uniform Ewens(2) coloring and the third-moment gap")
 
 
 def check_ewens():
@@ -320,6 +379,17 @@ def check_obstruction():
         a = sum(c.isdisjoint(P) for c in cs)
         b = sum(c.isdisjoint(E) for c in cs)
         table[k, sum(bits), a, b] += 1
+        # Cutting the terminal cycle after each active site predicts all
+        # reduced cycles, including the identity when all four switches fire.
+        active = {x for x, flag in zip(gate_order, bits) if flag}
+        order = (0, 2, 1, 3)
+        cuts = [x for x in order if x in active]
+        reduced = list(terminal[:4])
+        for i, x in enumerate(cuts):
+            reduced[x] = terminal[cuts[i-1]]
+        assert tuple(reduced) == tuple(next_pin(pi, x, P) for x in range(4))
+        assert a == int(not active)
+        assert b == a + sum(x in active and reduced[x] == x for x in T)
         p = u**(4-sum(bits))
         ZP += p*n**a
         ZE += p*n**b
@@ -408,6 +478,9 @@ def budget():
 
 
 def angular():
+    def project(directions, vector):
+        return np.einsum("ij,j->i", directions, vector)
+
     rng = np.random.default_rng(339)
     a = np.array([0.,0.,1.])
     phi = 2*np.pi*np.arange(256)/256
@@ -416,9 +489,11 @@ def angular():
     v = a + 1j*es
     for _ in range(24):
         x, y = rng.uniform(-.08,.08,(2,3)) + [.0,.0,.6]
-        dx = (ts@x)/(v@x)
-        dy = (ts@y)/(v@y)
-        near(dy-dx, 1j*(v@np.cross(x,y))/((v@x)*(v@y)))
+        vx, vy = project(v, x), project(v, y)
+        assert min(abs(vx).min(), abs(vy).min()) > .5
+        dx = project(ts, x)/vx
+        dy = project(ts, y)/vy
+        near(dy-dx, 1j*project(v, np.cross(x, y))/(vx*vy))
         near(np.mean(dx[:,None]*ts,axis=0), (x-a*(a@x))/(np.linalg.norm(x)+a@x))
         # Test the common real direction trick on a polynomial multiplier.
         e = es[rng.integers(len(es))]
@@ -427,29 +502,49 @@ def angular():
         c = .04
         xi = a*np.cos(phi[:,None]/2) + e*np.sin(phi[:,None]/2)
         r = np.exp(1j*phi/2)
-        X = 2*r*(xi@x)-c*z
-        Y = 2*r*(xi@y)-c*z
+        X = 2*r*project(xi, x)-c*z
+        Y = 2*r*project(xi, y)-c*z
         near(np.mean((2*r*X**2*Y**3)[:,None]*xi,axis=0),u*(u@x)**2*(u@y)**3)
     print("24 angular, stereographic and real-direction quadrature checks")
 
 
 def singular_weights():
-    # The two-vertex slab polynomial p(w)=1-(1-w/2)^3 and p(w)/w.
-    # Both distinct divisions are performed algebraically at w=0.
+    # Evaluate the slab polynomial independently of its removable quotient.
+    def p(w):
+        return 1 - (1 - w/2)**3
+
     def divp(w):
         return F(3,2)-F(3,4)*w+F(1,8)*w*w
-    for w in map(F, [0,1,2,-1]):
-        for z in map(F, [0,1,2,-1]):
-            a,b = w*divp(w), z*divp(z)
-            X = a*b
-            # The other two slabs have X=1, so the normalization is exactly 1.
-            weights = [X/3,(3-X)/6,(3-X)/6]
-            require(sum(weights)==1,"normalization")
-            require(w*z*divp(w)*divp(z)/3 == weights[0],"singularity removal")
-            for s,t in product(range(-1,2),repeat=2):
-                require(divp(w)*divp(z)*(t*w-s*z)/3 ==
-                        t*a*divp(z)/3 - s*b*divp(w)/3,"canceled step")
-    print("144 exact canceled slab-step identities, including zero chart denominators")
+
+    values = tuple(map(F, (0, 1, 2, -1)))
+    orders = tuple(permutations(range(3)))
+    cases = 0
+    for w, z in product(values, repeat=2):
+        a, b = p(w), p(z)
+        dw, dz = divp(w), divp(z)
+        require(dw == (a/w if w else F(3, 2)), ("slab quotient", w))
+        require(dz == (b/z if z else F(3, 2)), ("slab quotient", z))
+
+        # Average X_i times the preceding (1-X_j) factors over all six orders.
+        # The two unit slabs make the normalization exactly one.
+        X = a*b
+        slabs = (X, F(1), F(1))
+        weights = [F(0)]*3
+        for order in orders:
+            remaining = F(1)
+            for i in order:
+                weights[i] += remaining*slabs[i]
+                remaining *= 1-slabs[i]
+        weights = [weight/len(orders) for weight in weights]
+        require(sum(weights) == 1, "normalization")
+        require(weights == [X/3, (3-X)/6, (3-X)/6], "slab order average")
+        require(w*z*dw*dz/3 == weights[0], "singularity removal")
+        for s, t in product(range(-1, 2), repeat=2):
+            require(dw*dz*(t*w-s*z)/3 == t*a*dz/3 - s*b*dw/3,
+                    ("canceled step", w, z, s, t))
+            cases += 1
+    require(cases == 144, "slab case count")
+    print(f"{cases} exact canceled slab-step identities, including zero chart denominators")
 
 
 def shell_and_words():
@@ -475,7 +570,7 @@ def shell_and_words():
 
 
 def weighted_trace():
-    # Direct trace of the two H-dependent spin-flip insertions of Section 18.
+    # Direct trace with the diagonal coefficient in the spin-flip test.
     n,a=4,F(6,7)
     for N in (3,4,5):
         h=[1,1,-2]+[0]*(N-3)
@@ -531,10 +626,24 @@ def wedge():
             total+=sum((X[i]*Y[k]-X[k]*Y[i])**2 for i,k in combinations(range(N),2))
         assert total/N**4 == F((N-1)*(N-2),N**2)*j
         assert (total>0)==(N>=3)
-    print('PASS  exterior product coefficient, including its vanishing for two colors')
+        if N >= 3:
+            # Sum the zero-mode square, fixing the flipped cycle to color 1.
+            h = [1, 1, -2] + [0]*(N-3)
+            energy = F(0)
+            for i in range(4):
+                for labels in product(h, repeat=3):
+                    z = labels[:i] + (1,) + labels[i:]
+                    d = sum(a*b for a, b in zip(x, z))
+                    b = sum(a*b for a, b in zip(y, z))
+                    energy += (d*y[i]-b*x[i])**2
+            assert energy/N**3 == F(12, N)*j
+    print('PASS  exterior product coefficient, two-color degeneracy and diagonal zero mode')
 
 
 def compression():
+    def compress(U, matrices):
+        return np.einsum("xi,...xy,yj->...ij", U.conj(), matrices, U)
+
     rng=np.random.default_rng(1209)
     for N in (3,4,5,6):
         eye=np.eye(N,dtype=complex)
@@ -546,7 +655,8 @@ def compression():
         frames=[eye[:,[i,j]] for i,j in combinations(range(N),2)]
         root=np.exp(2j*np.pi/3)
         fourier=root**np.outer(np.arange(3),np.arange(3))/np.sqrt(3)
-        frames.extend(eye[:,tr]@fourier[:,:2] for tr in combinations(range(N),3))
+        frames.extend(np.einsum("ij,jk->ik", eye[:,tr], fourier[:,:2])
+                      for tr in combinations(range(N), 3))
         for k in range(2*N+8):
             vals=rng.normal(size=N) if k>=N-1 else np.array([1]*(k+1)+[0]*(N-k-1))
             diag=np.diag(vals-vals.mean())
@@ -555,13 +665,14 @@ def compression():
                     for _ in range(N*N)]
             rows=[]
             for U in frames+extras:
-                A=U.conj().T@diag@U
-                B=U.conj().T@np.array(basis)@U
-                c=(A@B-B@A).reshape(len(basis),4).T
+                A=compress(U, diag)
+                B=compress(U, np.array(basis))
+                c=(np.einsum("ij,njk->nik", A, B)
+                   - np.einsum("nij,jk->nik", B, A)).reshape(len(basis),4).T
                 rows.extend([c.real,c.imag])
             assert np.linalg.matrix_rank(np.vstack(rows),tol=1.e-8)==N*N-2
         for e in product(range(4),repeat=3):
-            A=fourier.conj().T@np.diag(e)@fourier
+            A=compress(fourier, np.diag(e))
             v=abs((A[1,0]*A[2,1]*A[0,2]).imag)
             near(v,np.sqrt(3)*abs((e[0]-e[1])*(e[1]-e[2])*(e[2]-e[0]))/18)
     print('PASS  compression rank at sampled spectra and three-color imaginary product')
@@ -647,15 +758,18 @@ def surface_measurement():
     r=(n+1)*p-np.eye(n)
     near(np.mean(p,axis=0),np.eye(n)/n)
     X=rng.normal(size=(27,27))+1j*rng.normal(size=(27,27))
-    state=X@X.conj().T
+    # Explicit contractions avoid spurious floating-point flags in some BLAS kernels.
+    state=np.einsum("ik,jk->ij", X, X.conj())
+    assert np.isfinite(state).all() and np.trace(state).real > 0
     state/=np.trace(state)
     w=np.array([.2,.8])
     d=np.array([.05,-.05])
     loss=grad=mass=0.
     for i,j in product(range(12),repeat=2):
         basis=np.kron(np.kron(vectors[i],vectors[j])[:,None],np.eye(n))
-        rem=basis.conj().T@state@basis/16
+        rem=np.einsum("xi,xy,yj->ij", basis.conj(), state, basis)/16
         weight=np.trace(rem).real
+        assert np.isfinite(weight) and weight > 0
         exterior=rem/weight
         obs=w[0]*r[i]+w[1]*r[j]
         loss+=weight*(np.linalg.norm(obs-exterior)**2+1-np.trace(exterior@exterior).real)
@@ -680,6 +794,8 @@ def surface_measurement():
 
 
 if __name__ == "__main__":
+    check_source()
+    check_signs()
     check_ewens()
     check_surgery()
     check_color_and_fourier()

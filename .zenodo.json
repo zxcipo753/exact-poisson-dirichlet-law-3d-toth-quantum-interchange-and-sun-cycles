@@ -2,8 +2,8 @@
   "title": "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "1.1.1",
+  "publication_date": "2026-12-30",
+  "version": "1.2.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We consider interchange from the identity on three-dimensional periodic cubes with rate-one nearest-neighbor clocks and weight N per final cycle. For the Tóth model at sufficiently large fixed exchange time β, the ranked volume fractions converge to 2m times a PD(2) partition, with 1 − β^(−9/10) ≤ 2m ≤ 1 − exp(−12β). For each integer N ≥ 3 and each 0 < ε < 1, we prove long-range order at fixed β ≥ β₀(N, ε). The left pressure derivative a₋ for a field counting one color satisfies ρ = 1 − Na₋ ≥ 1 − ε. Every subsequential rank limit is MP with P distributed as PD(N) independently of M and 1 − ε ≤ M ≤ ρ almost surely. The ranks divided by their Euclidean norm converge along the full sequence to P divided by its Euclidean norm. For N ≥ 3, deterministic mass saturation M = ρ at fixed β remains open. We characterize saturation by the one-site spectra of the translation-invariant equilibrium components of periodic limits.",
+  "description": "We study rate-one nearest-neighbor interchange from the identity on three-dimensional periodic cubes, with weight N per final cycle. For the Tóth model at sufficiently large fixed exchange time β, the ranked volume fractions X_L converge to 2m times a PD(2) partition, where the spontaneous magnetization satisfies 1 − β^(−9/10) ≤ 2m ≤ 1 − exp(−12β). For each integer N ≥ 3 and 0 < ε < 1, at fixed β ≥ β₀(N, ε) we prove long-range order. Every subsequential rank limit is MP, where P has law PD(N) independently of M and 1 − ε ≤ M ≤ ρ = 1 − Na₋ almost surely. Here a₋ is the left pressure derivative for a field counting one color. The ranks divided by their Euclidean norm converge along the full sequence to P divided by its Euclidean norm. Whether M = ρ almost surely remains open for N ≥ 3. We characterize this equality by the one-site spectra of equilibrium components of periodic limits. The proof uses a local change of clocks to reconnect cut pieces by an independent Ewens permutation. A positive Fourier kernel turns spin estimates into a lower bound on visits of macroscopic arcs to a box.",
   "keywords": [
     "Poisson–Dirichlet distribution",
     "random interchange",
