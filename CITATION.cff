@@ -1,31 +1,33 @@
-cff-version: "1.2.2"
+cff-version: "1.2.0"
+message: "Please cite the accompanying preprint when using this work or its verification code."
 type: software
-license: CC-BY-4.0
-message: "Please cite the article identified in the preferred citation."
-title: "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)"
+title: "Poisson–Dirichlet Shapes and Macroscopic Cycle Mass in Three-Dimensional Quantum Interchange"
 authors:
-- family-names: Peng
-  given-names: Qian
-  email: qianpeng@student.unimelb.edu.au
-  orcid: "https://orcid.org/0009-0009-2486-2485"
-- family-names: Wu
-  given-names: Peiwei
-  orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.2.2"
-date-released: "2026-12-30"
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.2.3"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25738840"
+license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/exact-poisson-dirichlet-law-3d-toth-quantum-interchange-and-sun-cycles"
 preferred-citation:
-  type: article
-  title: "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)"
+  type: unpublished
+  title: "Poisson–Dirichlet Shapes and Macroscopic Cycle Mass in Three-Dimensional Quantum Interchange"
   authors:
-  - family-names: Peng
-    given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
-    orcid: "https://orcid.org/0009-0009-2486-2485"
-  - family-names: Wu
-    given-names: Peiwei
-    orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  version: "1.2.3"
+  date-released: "2026-12-29"
   year: 2026
-  version: "1.2.2"
-  date-released: "2026-12-30"
+  doi: "10.5281/zenodo.25738840"
   url: "https://github.com/zxcipo753/exact-poisson-dirichlet-law-3d-toth-quantum-interchange-and-sun-cycles"

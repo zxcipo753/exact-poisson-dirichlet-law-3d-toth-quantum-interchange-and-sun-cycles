@@ -1,9 +1,5 @@
 {
-  "title": "Poisson–Dirichlet laws for three-dimensional quantum interchange: the exact PD(2) law for the Tóth model and the normalized PD(N) shape for SU(N)",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "1.2.2",
+  "title": "Poisson–Dirichlet Shapes and Macroscopic Cycle Mass in Three-Dimensional Quantum Interchange",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +10,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We study rate-one nearest-neighbor interchange from the identity on three-dimensional periodic cubes with weight N per final cycle. For the Tóth model at sufficiently large fixed time β, the ranked volume fractions converge to 2m times a PD(2) partition through all integer side lengths. Here m is the spontaneous magnetization and 1 − 2m is of order β^(−3/2) as β tends to infinity. For each integer N ≥ 3 and 0 < ε < 1, at fixed β ≥ β₀(N, ε) we prove long-range order. For any deterministic rectangular box with all side lengths tending to infinity, record the fractions of the torus and of the box in the same global cycle order. Every joint limit has the form (MP, SP), where P has law PD(N) independently of (M, S), and E[S given M] = M. Both masses lie between 1 − ε and ρ = 1 − Na₋, where a₋ is the left pressure derivative for a field counting one color. The vectors divided by their Euclidean norms converge jointly to the same normalized partition. We characterize saturation M = ρ by the one-site spectra of equilibrium components of periodic limits. Saturation at fixed β remains open for N ≥ 3. For higher colors we also determine the power of the box width in the negative logarithm of the probability of a small measured matrix average. A local change of clocks reconnects cut pieces by an independent Ewens permutation, and a positive Fourier kernel controls visits of cyclic arcs.",
+  "version": "1.2.3",
+  "publication_date": "2026-12-29",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "First released on 2026-12-29 under the title \"The exact Poisson–Dirichlet law PD(2) for macroscopic cycles in the three-dimensional Tóth quantum interchange process and SU(N) characterizations\" (v1 DOI: 10.5281/zenodo.25738841); For Tóth interchange on three-dimensional tori with weight two per cycle, the ranked cycle lengths divided by $L^3$ converge in law to $2mP$, $P\\sim\\mathrm{PD}(2)$, at sufficiently large fixed $\\beta$. We start from the identity with rate-one nearest-neighbor exchanges and let $L\\to\\infty$ through all integers. The spontaneous magnetization $m$ satisfies $1-2m\\asymp\\beta^{-3/2}$ as $\\beta\\to\\infty$. For the $\\mathrm{SU}(N)$ model with integer cycle weight $N\\ge3$ and $0<\\epsilon<1$ we prove long-range order at fixed $\\beta\\ge\\beta_0(N,\\epsilon)$. Let $X_L$ denote the ranked volume fractions and $Y_L$ the cycle fractions in global rank order in any deterministic rectangular box whose sides all diverge. Every subsequential joint limit has law $(MP,SP)$, where $P\\sim\\mathrm{PD}(N)$ is independent of $(M,S)$, $\\mathbb{E}[S\\mid M]=M$ and $1-\\epsilon\\le M,S\\le\\rho_N<1$. Both vectors normalized in $\\ell^2$ converge jointly to the same $P/\\|P\\|_2$ along the full sequence. We identify the ranks by reconnecting arcs with an independent Ewens permutation. A weak color field yields a positive Fourier kernel controlling visits of long arcs to one box. For the pressure $p$ in a field counting one color, $\\rho_N=1-Np'(0-)$. Whether $M=\\rho_N$ almost surely in every limit remains open. This holds exactly when the one-site density has spectral diameter $\\rho_N$ almost surely in every decomposition of every periodic zero-field local limit into extreme translation-invariant equilibrium states.",
   "keywords": [
     "Poisson–Dirichlet distribution",
     "random interchange",
@@ -23,5 +25,21 @@
     "macroscopic cycles",
     "SU(N)"
   ],
-  "license": "cc-by-4.0"
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25738840",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25792004",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/exact-poisson-dirichlet-law-3d-toth-quantum-interchange-and-sun-cycles",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }
